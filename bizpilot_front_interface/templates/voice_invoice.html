@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Invoice · BizPilot</title>
+<style>
+  :root{
+    --ink:#1f1d36; --muted:#6b6886; --line:#e6e4f2; --bg:#f6f5fb; --card:#ffffff;
+    --accent:#6d63d6; --accent-soft:#eeecfc; --ok:#1f9d6b; --ok-soft:#e5f6ee; --warn:#b7791f; --warn-soft:#fdf3e1;
+    --bad:#c2414b; --bad-soft:#fbe9ea; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:var(--card);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+  .brand .dot{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:14px}
+  header a{color:var(--accent);text-decoration:none;font-weight:600}
+  main{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:22px;padding:22px 28px;max-width:1400px;margin:0 auto}
+  @media (max-width:980px){main{grid-template-columns:1fr;padding:16px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  h2{margin:0 0 4px;font-size:17px} .sub{color:var(--muted);margin:0 0 16px;line-height:1.45}
+  label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.03em}
+
+  .mic-row{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+  .mic{width:72px;height:72px;border-radius:50%;border:none;background:var(--accent);color:#fff;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:transform .15s, background .2s;position:relative}
+  .mic:hover{transform:scale(1.04)} .mic svg{width:30px;height:30px}
+  .mic.live{background:var(--bad)} .mic.live::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid var(--bad);opacity:.5;animation:pulse 1.3s infinite}
+  @keyframes pulse{0%{transform:scale(.92);opacity:.6}100%{transform:scale(1.25);opacity:0}}
+  .mic:disabled{background:#c9c6dd;cursor:not-allowed}
+  .mic-status{font-weight:600} .mic-status small{display:block;font-weight:400;color:var(--muted);margin-top:3px}
+  .lang{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:8px}
+  .lang button{border:none;background:none;padding:5px 12px;border-radius:999px;cursor:pointer;font-size:12px;color:var(--muted);font-weight:600}
+  .lang button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+  textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;line-height:1.5;background:#fcfcfe}
+  textarea:focus,input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  .interim{color:var(--muted);font-style:italic;min-height:18px;margin:6px 2px 0;font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+  .chip{border:1px dashed var(--line);background:var(--bg);border-radius:8px;padding:6px 9px;font-size:12px;color:var(--muted);cursor:pointer;text-align:left}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .btn{border:none;border-radius:10px;padding:11px 18px;font-weight:600;font:inherit;font-weight:600;cursor:pointer}
+  .btn.primary{background:var(--accent);color:#fff} .btn.primary:hover{filter:brightness(1.07)}
+  .btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+  .btn.ok{background:var(--ok);color:#fff}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  pre.clean{background:#1f1d36;color:#e7e5f7;border-radius:10px;padding:14px;font-size:12.5px;line-height:1.55;white-space:pre-wrap;margin:8px 0 0;min-height:60px}
+
+  .empty{display:grid;place-items:center;text-align:center;color:var(--muted);min-height:420px;line-height:1.6}
+  .empty b{color:var(--ink);font-size:15px}
+  .hdr-grid{display:grid;grid-template-columns:2fr 1.2fr 1fr;gap:12px;margin-bottom:14px}
+  @media (max-width:700px){.hdr-grid{grid-template-columns:1fr}}
+  input,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;background:#fff}
+  input.flag{border-color:var(--warn);background:var(--warn-soft)}
+  .flags{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .flagline{background:var(--warn-soft);color:#7a5212;border-radius:8px;padding:8px 11px;font-size:13px}
+  .flagline.good{background:var(--ok-soft);color:#14684a}
+
+  table{width:100%;border-collapse:collapse}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-weight:700}
+  td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  td.num input{text-align:right} td.amt{text-align:right;font-weight:600;padding-top:16px;white-space:nowrap}
+  .heard{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .conf{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:5px}
+  .conf.hi{background:var(--ok-soft);color:var(--ok)} .conf.mid{background:var(--warn-soft);color:var(--warn)} .conf.lo{background:var(--bad-soft);color:var(--bad)}
+  .warn{font-size:12px;color:var(--warn);margin-top:4px;line-height:1.35}
+  .x{border:none;background:none;color:var(--muted);cursor:pointer;font-size:18px;padding:6px} .x:hover{color:var(--bad)}
+  .newname{margin-top:6px}
+
+  .totals{margin-left:auto;width:min(360px,100%);margin-top:14px}
+  .totals .t{display:flex;justify-content:space-between;align-items:center;padding:6px 0;gap:10px}
+  .totals .t input{width:90px;text-align:right;padding:6px 8px}
+  .totals .grand{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font-size:18px;font-weight:800}
+  .actions{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+  .result{margin-top:16px;border-radius:12px;padding:14px 16px;display:none}
+  .result.ok{display:block;background:var(--ok-soft);color:#14684a} .result.err{display:block;background:var(--bad-soft);color:#8c2730}
+  .result a{color:inherit;font-weight:700}
+  .spinner{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:6px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="dot">₹</div> BizPilot · Bulk stock purchase</div>
+  <div style="display:flex;gap:18px;align-items:center"><span style="color:var(--muted);font-weight:600">{{ shop.name }}</span><a href="/home">← Home</a></div>
+</header>
+
+<main>
+  <!-- LEFT: voice / text input -->
+  <section class="card">
+    <h2>Speak or type the bill</h2>
+    <p class="sub">Say the supplier, invoice number, then each item with quantity and price. Tamil and Tanglish work too.</p>
+
+    <div class="mic-row">
+      <button class="mic" id="micBtn" title="Start / stop voice input" aria-label="Start voice input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+      </button>
+      <div>
+        <div class="mic-status" id="micStatus">Tap the mic to start<small id="micHint">Speak naturally — pause between items</small></div>
+        <div class="lang" id="langToggle">
+          <button data-lang="en-IN" class="on">English (India)</button>
+          <button data-lang="ta-IN">தமிழ்</button>
+        </div>
+      </div>
+    </div>
+
+    <label for="billText">Bill details</label>
+    <textarea id="billText" placeholder="e.g. From Murugan Traders, invoice number 2045, date 14 12 2026. 25 kg ponni rice at 48, toor dal 10 into 112, 12 sunflower oil 175.50 each, GST 5 percent"></textarea>
+    <div class="interim" id="interim"></div>
+
+    <div class="chips" id="chips">
+      <button class="chip">From Murugan Traders, invoice number SB dash 2045, date today</button>
+      <button class="chip">25 kg ponni rice at 48</button>
+      <button class="chip">toor dal 10 into 112</button>
+      <button class="chip">tata salt 30 packets 23 rupees each</button>
+      <button class="chip">GST 5 percent</button>
+    </div>
+
+    <div class="row">
+      <button class="btn primary" id="genBtn">Generate invoice</button>
+      <button class="btn ghost" id="clearBtn">Clear</button>
+    </div>
+
+    <div id="cleanWrap" style="display:none;margin-top:18px">
+      <label>Clean text</label>
+      <pre class="clean" id="cleanText"></pre>
+    </div>
+  </section>
+
+  <!-- RIGHT: editable invoice -->
+  <section class="card" id="draftCard">
+    <div class="empty" id="emptyState">
+      <div><b>Your invoice will appear here</b><br>Speak or type the bill, then press <i>Generate invoice</i>.<br>You can fix anything before saving.</div>
+    </div>
+
+    <div id="draft" style="display:none">
+      <h2>Invoice draft</h2>
+      <p class="sub">Check the highlighted fields, then save. Saving adds the quantities to your stock.</p>
+
+      <div class="hdr-grid">
+        <div><label for="supplier">Supplier / store</label><input id="supplier" placeholder="Supplier name"></div>
+        <div><label for="billNo">Invoice no.</label><input id="billNo"></div>
+        <div><label for="billDate">Date</label><input id="billDate" type="date"></div>
+      </div>
+
+      <div class="flags" id="flags"></div>
+
+      <table>
+        <thead><tr><th style="width:44%">Product</th><th style="width:12%">Qty</th><th style="width:16%">Rate (₹)</th><th style="width:18%;text-align:right">Amount</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <button class="btn ghost" id="addRow" style="margin-top:10px">+ Add item</button>
+
+      <div class="totals">
+        <div class="t"><span>Subtotal</span><span id="subtotal">₹0.00</span></div>
+        <div class="t"><span>Discount (₹)</span><input id="discount" type="number" min="0" step="0.01" value="0"></div>
+        <div class="t"><span>GST <input id="taxPct" type="number" min="0" step="0.01" placeholder="%" style="width:62px"> %</span><input id="taxAmt" type="number" min="0" step="0.01" value="0"></div>
+        <div class="t grand"><span>Total</span><span id="grand">₹0.00</span></div>
+      </div>
+
+      <div class="actions">
+        <span class="sub" id="itemCount" style="margin:0"></span>
+        <button class="btn ok" id="saveBtn">Save invoice &amp; update stock</button>
+      </div>
+      <div class="result" id="result"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n) => "₹" + (Number(n) || 0).toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+let draft = null;          // last parsed invoice
+let lastSourceText = "";
+
+/* ---------------- Voice recognition (Web Speech API) ---------------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null, listening = false, lang = "en-IN";
+
+if (!SR) {
+  $("micBtn").disabled = true;
+  $("micStatus").innerHTML = "Voice input not supported in this browser<small>Use Chrome or Edge for voice, or just type below</small>";
+}
+
+function startListening() {
+  recog = new SR();
+  recog.lang = lang;
+  recog.continuous = true;
+  recog.interimResults = true;
+  recog.onresult = (e) => {
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const txt = e.results[i][0].transcript.trim();
+      if (e.results[i].isFinal) {
+        const ta = $("billText");
+        ta.value = (ta.value.trim() ? ta.value.trim() + ", " : "") + txt;
+      } else interim += txt + " ";
+    }
+    $("interim").textContent = interim;
+  };
+  recog.onerror = (e) => {
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+      stopListening();
+      $("micStatus").innerHTML = "Microphone blocked<small>Allow microphone access in the browser address bar</small>";
+    }
+  };
+  recog.onend = () => { if (listening) { try { recog.start(); } catch (_) {} } };  // Chrome stops after silence; keep going
+  recog.start();
+  listening = true;
+  $("micBtn").classList.add("live");
+  $("micStatus").innerHTML = "Listening…<small>Tap again when you're done — the invoice is generated automatically</small>";
+}
+
+function stopListening(autoGenerate) {
+  listening = false;
+  if (recog) { try { recog.stop(); } catch (_) {} }
+  $("micBtn").classList.remove("live");
+  $("interim").textContent = "";
+  $("micStatus").innerHTML = "Tap the mic to start<small>Speak naturally — pause between items</small>";
+  if (autoGenerate && $("billText").value.trim()) generate();
+}
+
+$("micBtn").onclick = () => listening ? stopListening(true) : startListening();
+document.querySelectorAll("#langToggle button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#langToggle button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); lang = b.dataset.lang;
+  if (listening) { stopListening(false); startListening(); }
+});
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+  const ta = $("billText"); ta.value = (ta.value.trim() ? ta.value.trim() + ", " : "") + c.textContent; ta.focus();
+});
+$("clearBtn").onclick = () => { $("billText").value = ""; $("cleanWrap").style.display = "none"; };
+
+/* ---------------- Text -> invoice draft ---------------- */
+async function generate() {
+  const text = $("billText").value.trim();
+  if (!text) { $("billText").focus(); return; }
+  const btn = $("genBtn");
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Reading…';
+  try {
+    const res = await fetch("/api/invoice/parse", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text})});
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Could not read the bill");
+    lastSourceText = text;
+    draft = data.extracted;
+    renderDraft();
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    btn.disabled = false; btn.textContent = "Generate invoice";
+  }
+}
+$("genBtn").onclick = generate;
+$("billText").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) generate(); });
+
+function confClass(c) { return c >= 0.6 ? "hi" : c >= 0.4 ? "mid" : "lo"; }
+
+function rowHtml(it, idx) {
+  const alts = it.rag_alternatives || [];
+  let opts = alts.map(a => `<option value="${esc(a.product_id)}" ${a.product_id === it.product_id ? "selected" : ""}>${esc(a.product_name)} (${esc(a.pack_size)})</option>`).join("");
+  opts += `<option value="" ${!it.product_id ? "selected" : ""}>➕ New product…</option>`;
+  const warn = (it.uncertainty_reasons || []).map(r => `<div class="warn">⚠ ${esc(r)}</div>`).join("");
+  const conf = it.product_id ? `<span class="conf ${confClass(it.match_confidence)}">${Math.round(it.match_confidence * 100)}% match</span>` : "";
+  const heard = it.spoken_text ? `<div class="heard">Heard: “${esc(it.spoken_text)}”</div>` : "";
+  return `<tr data-i="${idx}">
+    <td><select class="pid">${opts}</select>
+        <input class="newname" placeholder="New product name" value="${esc(it.extracted_name)}" style="display:${it.product_id ? "none" : "block"}">
+        ${conf}${heard}${warn}</td>
+    <td class="num"><input class="qty" type="number" min="0" step="any" value="${it.qty}"></td>
+    <td class="num"><input class="rate" type="number" min="0" step="0.01" value="${it.unit_price}"></td>
+    <td class="amt">${fmt(it.qty * it.unit_price)}</td>
+    <td><button class="x" title="Remove item">×</button></td></tr>`;
+}
+
+function renderDraft() {
+  $("emptyState").style.display = "none";
+  $("draft").style.display = "block";
+  $("result").className = "result";
+  $("cleanWrap").style.display = "block";
+  $("cleanText").textContent = draft.clean_text;
+
+  $("supplier").value = draft.supplier_name || "";
+  $("billNo").value = draft.bill_number || "";
+  $("billDate").value = draft.bill_date || "";
+  $("supplier").classList.toggle("flag", !draft.supplier_name);
+  $("billNo").classList.toggle("flag", !!draft.bill_no_auto_generated);
+
+  const flags = (draft.header_flags || []).map(f => `<div class="flagline">${esc(f.reason)}</div>`);
+  if (draft.all_checks_passed) flags.unshift(`<div class="flagline good">✓ Everything matched your inventory — ready to save</div>`);
+  $("flags").innerHTML = flags.join("");
+
+  $("rows").innerHTML = draft.items.map(rowHtml).join("");
+  $("discount").value = draft.discount_amount || 0;
+  $("taxPct").value = draft.tax_rate ?? "";
+  $("taxAmt").value = draft.tax_amount || 0;
+  bindRows();
+  recalc();
+}
+
+function bindRows() {
+  document.querySelectorAll("#rows tr").forEach(tr => {
+    const i = +tr.dataset.i;
+    tr.querySelector(".pid").onchange = (e) => {
+      const it = draft.items[i];
+      it.product_id = e.target.value;
+      const alt = (it.rag_alternatives || []).find(a => a.product_id === it.product_id);
+      if (alt) it.matched_product_name = alt.product_name;
+      tr.querySelector(".newname").style.display = it.product_id ? "none" : "block";
+    };
+    tr.querySelector(".newname").oninput = (e) => draft.items[i].extracted_name = e.target.value;
+    tr.querySelector(".qty").oninput = (e) => { draft.items[i].qty = parseFloat(e.target.value) || 0; recalc(); };
+    tr.querySelector(".rate").oninput = (e) => { draft.items[i].unit_price = parseFloat(e.target.value) || 0; recalc(); };
+    tr.querySelector(".x").onclick = () => { draft.items.splice(i, 1); $("rows").innerHTML = draft.items.map(rowHtml).join(""); bindRows(); recalc(); };
+  });
+}
+
+$("addRow").onclick = () => {
+  if (!draft) return;
+  draft.items.push({extracted_name: "", product_id: "", qty: 1, unit_price: 0, rag_alternatives: [], uncertainty_reasons: [], match_confidence: 0});
+  $("rows").innerHTML = draft.items.map(rowHtml).join(""); bindRows(); recalc();
+  const last = $("rows").lastElementChild; last && last.querySelector(".newname").focus();
+};
+
+function recalc(fromAmt) {
+  if (!draft) return;
+  let sub = 0;
+  document.querySelectorAll("#rows tr").forEach(tr => {
+    const it = draft.items[+tr.dataset.i]; const amt = (it.qty || 0) * (it.unit_price || 0);
+    sub += amt; tr.querySelector(".amt").textContent = fmt(amt);
+  });
+  const disc = parseFloat($("discount").value) || 0;
+  const pct = parseFloat($("taxPct").value);
+  if (!fromAmt && !isNaN(pct)) $("taxAmt").value = ((sub - disc) * pct / 100).toFixed(2);
+  const tax = parseFloat($("taxAmt").value) || 0;
+  $("subtotal").textContent = fmt(sub);
+  $("grand").textContent = fmt(sub - disc + tax);
+  $("itemCount").textContent = `${draft.items.length} item${draft.items.length === 1 ? "" : "s"}`;
+}
+$("discount").oninput = () => recalc();
+$("taxPct").oninput = () => recalc();
+$("taxAmt").oninput = () => { $("taxPct").value = ""; recalc(true); };
+
+/* ---------------- Save ---------------- */
+$("saveBtn").onclick = async () => {
+  if (!draft) return;
+  const supplier = $("supplier").value.trim(), billNo = $("billNo").value.trim();
+  if (!supplier) { $("supplier").classList.add("flag"); $("supplier").focus(); return; }
+  const payload = {
+    supplier_name: supplier, bill_number: billNo, bill_date: $("billDate").value,
+    discount_amount: parseFloat($("discount").value) || 0, tax_amount: parseFloat($("taxAmt").value) || 0,
+    source_text: lastSourceText,
+    items: draft.items.map(it => ({product_id: it.product_id, extracted_name: it.product_id ? (it.matched_product_name || it.extracted_name) : it.extracted_name,
+                                   qty: it.qty, unit_price: it.unit_price, match_confidence: it.match_confidence || 1}))
+  };
+  const btn = $("saveBtn"); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Saving…';
+  const box = $("result");
+  try {
+    const res = await fetch("/api/bills/confirm", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)});
+    const data = await res.json();
+    if (!res.ok) {
+      box.className = "result err";
+      box.innerHTML = esc(data.error) + (data.bill_id ? ` <a href="/invoice/${data.bill_id}" target="_blank">View saved invoice</a>` : "");
+      return;
+    }
+    box.className = "result ok";
+    box.innerHTML = `✓ ${esc(data.message)}<br><a href="${data.invoice_url}" target="_blank">Open printable invoice →</a> &nbsp;·&nbsp; <a href="#" id="newInv">Start a new invoice</a>`;
+    $("newInv").onclick = (e) => { e.preventDefault(); draft = null; $("billText").value = ""; $("draft").style.display = "none";
+                                    $("emptyState").style.display = "grid"; $("cleanWrap").style.display = "none"; };
+    window.open(data.invoice_url, "_blank");
+  } catch (err) {
+    box.className = "result err"; box.textContent = err.message;
+  } finally {
+    btn.disabled = false; btn.textContent = "Save invoice & update stock";
+  }
+};
+</script>
+</body>
+</html>

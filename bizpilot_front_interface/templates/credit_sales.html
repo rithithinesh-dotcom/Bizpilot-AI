@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily credit sales · {{ shop.shop_name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/bizpilot.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="{{ url_for('home') }}"><div class="mark">₹</div> BizPilot <span class="muted" style="font-weight:600">· Daily credit sales</span></a>
+  <div class="who">
+    <div class="meta"><b>{{ shop.shop_name }}</b><span>{{ shop.owner_name }}</span></div>
+    <a class="link" href="{{ url_for('home') }}">← Home</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="credit-grid">
+
+    <!-- Voice / text entry -->
+    <section class="card">
+      <h2 style="margin:0 0 4px;font-size:18px">Who took what on credit?</h2>
+      <p class="muted" style="margin:0 0 16px;line-height:1.5">Say the customer's name, then the items and quantities. Prices come from your inventory.</p>
+
+      <div class="mic-row">
+        <button class="mic" id="micBtn" aria-label="Start voice input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+        </button>
+        <div>
+          <div id="micStatus" style="font-weight:700">Tap the mic and speak</div>
+          <div class="lang" id="langToggle"><button data-lang="en-IN" class="on">English (India)</button><button data-lang="ta-IN">தமிழ்</button></div>
+        </div>
+      </div>
+
+      <textarea class="input" id="msg" placeholder="e.g. Ramesh bought 2 Ponni rice and 1 sunflower oil"></textarea>
+      <div class="interim" id="interim"></div>
+      <div class="chips">
+        <button class="chip">Ramesh bought 2 Ponni rice and 1 sunflower oil</button>
+        <button class="chip">Karthik took 1 toor dal, 2 sugar and 1 hamam soap</button>
+        <button class="chip">Show pending credit bills</button>
+      </div>
+      <button class="btn saffron block" id="sendBtn">Create credit bill</button>
+
+      <div class="feed" id="feed"></div>
+    </section>
+
+    <!-- Ledger -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 style="margin:0;font-size:18px">Credit ledger</h2>
+        <button class="btn ghost" id="refresh" style="padding:8px 12px">↻ Refresh</button>
+      </div>
+      <div class="sum3">
+        <div class="mini"><small>Given today</small><b id="sToday">₹0</b></div>
+        <div class="mini"><small>Pending to collect</small><b id="sPending" class="warn">₹0</b></div>
+        <div class="mini"><small>Customers owing</small><b id="sPeople">0</b></div>
+      </div>
+      <div class="filters" id="filters">
+        <button data-f="pending" class="on">Pending</button><button data-f="paid">Paid</button><button data-f="all">All</button>
+      </div>
+      <table class="ledger">
+        <thead><tr><th>Customer &amp; items</th><th>Date</th><th class="r">Amount</th><th class="r">Status</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="4" class="empty-row">Loading…</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rupee = (n) => "₹" + (Number(n) || 0).toLocaleString("en-IN", {maximumFractionDigits: 2});
+const today = new Date().toISOString().slice(0, 10);
+let bills = [], filter = "pending";
+
+/* ---------- ledger ---------- */
+async function loadLedger() {
+  const res = await fetch("/api/credit-bills");
+  if (res.status === 401) { location.href = "/"; return; }
+  bills = (await res.json()).credit_bills || [];
+  const pending = bills.filter(b => b.status !== "Paid");
+  $("sToday").textContent = rupee(bills.filter(b => (b.created_at || "").startsWith(today)).reduce((s, b) => s + b.total_amount, 0));
+  $("sPending").textContent = rupee(pending.reduce((s, b) => s + b.total_amount, 0));
+  $("sPeople").textContent = new Set(pending.map(b => b.customer_name.toLowerCase())).size;
+  renderLedger();
+}
+function renderLedger() {
+  const list = bills.filter(b => filter === "all" || (filter === "paid" ? b.status === "Paid" : b.status !== "Paid"));
+  $("rows").innerHTML = list.length ? list.map(b => `
+    <tr>
+      <td><b>${esc(b.customer_name)}</b> <span class="code muted">· ${esc(b.bill_code)}</span><div class="items">${esc(b.items_summary)}</div></td>
+      <td class="muted" style="white-space:nowrap">${esc((b.created_at || "").slice(0, 10))}</td>
+      <td class="r"><b>${rupee(b.total_amount)}</b></td>
+      <td class="r">${b.status === "Paid" ? '<span class="pill paid">Paid</span>'
+           : `<span class="pill pending">Pending</span><br><button class="paybtn" data-id="${b.id}">Mark paid</button>`}</td>
+    </tr>`).join("") : `<tr><td colspan="4" class="empty-row">No ${filter === "all" ? "" : filter} credit bills</td></tr>`;
+  document.querySelectorAll(".paybtn").forEach(btn => btn.onclick = async () => {
+    btn.disabled = true;
+    await fetch(`/api/credit-bills/${btn.dataset.id}/paid`, {method: "POST"});
+    loadLedger();
+  });
+}
+document.querySelectorAll("#filters button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#filters button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  filter = b.dataset.f; renderLedger();
+});
+$("refresh").onclick = loadLedger;
+
+/* ---------- send to BizPilot ---------- */
+function addMsg(text, who, made) {
+  const div = document.createElement("div");
+  div.className = `msg ${who}${made ? " made" : ""}`;
+  div.innerHTML = esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+  $("feed").prepend(div);
+}
+async function send() {
+  const text = $("msg").value.trim();
+  if (!text) { $("msg").focus(); return; }
+  addMsg(text, "me");
+  $("msg").value = "";
+  const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "Working…";
+  try {
+    const res = await fetch("/api/n8n-chat", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({chatInput: text})});
+    const data = await res.json();
+    addMsg(data.output || data.error || "Sorry, I couldn't understand that.", "bot", !!data.bill_code);
+    if (data.bill_code) loadLedger();
+  } catch (e) { addMsg("Network error — please try again.", "bot"); }
+  finally { btn.disabled = false; btn.textContent = "Create credit bill"; }
+}
+$("sendBtn").onclick = send;
+$("msg").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => { $("msg").value = c.textContent; $("msg").focus(); });
+
+/* ---------- voice ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null, listening = false, lang = "en-IN";
+if (!SR) { $("micBtn").disabled = true; $("micStatus").textContent = "Voice needs Chrome or Edge — type below"; }
+function start() {
+  recog = new SR(); recog.lang = lang; recog.continuous = true; recog.interimResults = true;
+  recog.onresult = (e) => {
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript.trim();
+      if (e.results[i].isFinal) $("msg").value = ($("msg").value.trim() + " " + t).trim(); else interim += t + " ";
+    }
+    $("interim").textContent = interim;
+  };
+  recog.onerror = (e) => { if (e.error === "not-allowed") { stop(false); $("micStatus").textContent = "Microphone blocked — allow it in the address bar"; } };
+  recog.onend = () => { if (listening) { try { recog.start(); } catch (_) {} } };
+  recog.start(); listening = true;
+  $("micBtn").classList.add("live"); $("micStatus").textContent = "Listening… tap again to finish";
+}
+function stop(autoSend) {
+  listening = false; if (recog) { try { recog.stop(); } catch (_) {} }
+  $("micBtn").classList.remove("live"); $("interim").textContent = ""; $("micStatus").textContent = "Tap the mic and speak";
+  if (autoSend && $("msg").value.trim()) send();
+}
+$("micBtn").onclick = () => listening ? stop(true) : start();
+document.querySelectorAll("#langToggle button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#langToggle button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  lang = b.dataset.lang; if (listening) { stop(false); start(); }
+});
+
+loadLedger();
+</script>
+</body>
+</html>

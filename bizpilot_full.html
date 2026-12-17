@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+
+<!-- 'https://abdulwahith1.app.n8n.cloud/webhook/ca2b8f13-9b87-4b64-98f0-e8ea4028ab1a/chat' -->
+<!-- Put the Chat URL from your "When chat message received" node between the quotes -->
+<script>
+const CHAT_URL = 'https://abdulwahith1.app.n8n.cloud/webhook/ca2b8f13-9b87-4b64-98f0-e8ea4028ab1a/chat';
+</script>
+<!-- ================= DO NOT CHANGE ANYTHING BELOW ===================== -->
+
+<title>BizPilot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5ef;--card:#fff;--ink:#14231f;--mut:#6a766f;--line:#e3e1d6;--pri:#0f4c45;--acc:#e8a317;--bad:#c2410c;--ok:#15803d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1714;--card:#17231f;--ink:#eef2ee;--mut:#97a59d;--line:#27372f;--pri:#3fb5a3;--bad:#f97316;--ok:#4ade80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1714;--card:#17231f;--ink:#eef2ee;--mut:#97a59d;--line:#27372f;--pri:#3fb5a3;--bad:#f97316;--ok:#4ade80;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Hind Madurai',system-ui,sans-serif}
+#app{display:flex;min-height:100vh}nav{width:210px;padding:18px 12px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;flex-shrink:0}
+nav b{display:block;font-size:22px;color:var(--pri);padding:4px 10px 16px}nav a{display:flex;gap:8px;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--mut);font-weight:500}nav a.on{background:var(--pri);color:#fff}
+main{flex:1;padding:20px;min-width:0;max-width:1100px}h1{font-size:24px;margin:0 0 14px}h2{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat{font-size:24px;font-weight:700}.mut{color:var(--mut);font-size:13px}.bad{color:var(--bad)}.ok{color:var(--ok)}
+button,input,select{font:inherit;color:inherit}button{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600}button.g{background:none;color:var(--pri);border:1px solid var(--line)}button:disabled{opacity:.4;cursor:not-allowed}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.row>input,.row>select{flex:1;min-width:120px;width:auto}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tag{padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--line)}.tag.low{background:var(--acc);color:#222}.tag.out{background:var(--bad);color:#fff}
+.bar{height:10px;background:var(--acc);border-radius:5px}.demo{background:var(--acc);color:#222;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700}
+#toast{position:fixed;right:14px;bottom:70px;display:grid;gap:8px;z-index:50}#toast div{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;max-width:300px}
+#modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:40;padding:14px}#modal>div{background:var(--card);border-radius:12px;padding:18px;width:100%;max-width:420px;max-height:90vh;overflow:auto}#modal label{display:block;margin:8px 0 2px;font-size:13px;color:var(--mut)}
+#splash{position:fixed;inset:0;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;z-index:99;transition:opacity .5s}#splash span{animation:pop 1.6s ease both}@keyframes pop{from{transform:scale(.6);opacity:0;letter-spacing:-4px}to{transform:scale(1);opacity:1;letter-spacing:1px}}
+.chat{height:300px;overflow:auto}.msg{margin:6px 0;padding:8px 12px;border-radius:10px;background:var(--line);max-width:85%}.msg.u{background:var(--pri);color:#fff;margin-left:auto}
+@media(max-width:760px){#app{display:block}nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;height:auto;display:flex;overflow-x:auto;padding:4px;border:0;border-top:1px solid var(--line);background:var(--card);z-index:30;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}nav b{display:none}nav a{flex-direction:column;font-size:11px;padding:6px 10px;white-space:nowrap}main{padding:14px 12px 90px}}
+@media print{nav,#toast{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div id="splash"><span>BizPilot</span></div><div id="app"><nav id="nav"></nav><main id="main"></main></div><div id="toast"></div><div id="modal"><div id="mb"></div></div>
+<script>
+/* All shop data is read from n8n and saved in n8n. Only Expenses are kept in this browser. */
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+(+n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+const linkOK=/^https:\/\/[^/]+\/webhook\/[^/]+\/chat\/?$/.test(CHAT_URL.trim());
+const BASE=linkOK?new URL(CHAT_URL.trim()).origin+'/webhook/':'';
+const S={page:'dash',products:[],bills:[],sales:[],exp:[],cart:[],chat:[],draft:'',q:'',cat:'',sort:'name',borrow:false,bname:'',busy:false,live:false,err:'Loading...',rec:false,lang:'en-IN',sid:'bp-'+Math.random().toString(36).slice(2)};
+try{S.exp=JSON.parse(localStorage.getItem('bizpilot_expenses')||'[]')}catch(e){}
+const saveExp=()=>{try{localStorage.setItem('bizpilot_expenses',JSON.stringify(S.exp))}catch(e){}};
+const tot=(a,k)=>a.reduce((t,x)=>t+(+x[k]||0),0);
+const by=s=>S.bills.filter(b=>b.status===s);
+const prod=id=>S.products.find(p=>p.product_id===id);
+const st=p=>+p.stock<=0?'out':+p.stock<=+p.min_stock?'low':'ok';
+const stL={out:'Out of stock',low:'Low stock',ok:'In stock'};
+const day=d=>new Date(new Date(d).getTime()+198e5).toISOString().slice(0,10);
+const todaySales=()=>S.sales.filter(s=>s.createdAt&&day(s.createdAt)===day(new Date()));
+function note(t){const d=document.createElement('div');d.textContent=t;$('toast').append(d);setTimeout(()=>d.remove(),4500)}
+
+/* ---- talk to n8n ---- */
+async function load(){
+ try{if(!linkOK)throw Error('The n8n Chat URL at the top of this file is not correct.');
+  const r=await fetch(BASE+'shop-api');if(!r.ok)throw Error('n8n returned '+r.status+'. Is the Shop API workflow published?');
+  let d=await r.json();if(Array.isArray(d))d=d[0];if(!d||!Array.isArray(d.products))throw Error('n8n did not send any products.');
+  S.products=d.products;S.bills=(d.invoices||[]).slice().reverse();S.sales=(d.sales||[]).slice().reverse();S.live=true;S.err=''}
+ catch(e){S.live=false;S.err=e.message==='Failed to fetch'?'Could not reach n8n. Check the internet and that the Shop API workflow is published.':e.message}
+ render()}
+async function post(path,body){const r=await fetch(BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error('n8n returned '+r.status);return r.json()}
+async function work(fn){if(S.busy)return;S.busy=true;render();try{await fn()}catch(e){note('Problem: '+e.message+'. Check the numbers before you try again.')}S.busy=false;await load()}
+
+/* ---- sale, credit bill, status, restock ---- */
+const addCart=id=>{const l=S.cart.find(x=>x.id===id);l?l.qty++:S.cart.push({id,qty:1});render()};
+const setQty=(id,v)=>{S.cart.find(x=>x.id===id).qty=Math.max(1,Math.floor(+v)||1);render()};
+const rmCart=id=>{S.cart=S.cart.filter(x=>x.id!==id);render()};
+const lines=()=>S.cart.filter(l=>prod(l.id)).map(l=>({qty:l.qty,p:prod(l.id)}));
+const cartTotal=()=>lines().reduce((t,l)=>t+l.qty*l.p.sell_price,0);
+const checkout=()=>work(async()=>{const ls=lines();
+ if(S.borrow){const name=S.bname.trim();if(!name)return note('Enter the customer name.');
+  const r=await post('shop-bill',{customer_name:name,items:ls.map(l=>l.p.product_id+':'+l.qty).join(',')});
+  if(!r.invoice_no)throw Error(r.message||'Bill was not made');
+  S.cart=[];S.bname='';S.borrow=false;S.page='cust';return note('Draft bill made for '+r.customer_name+': '+inr(r.total_amount))}
+ let r=await post('shop-sale',{items:ls.map(l=>({product_id:l.p.product_id,quantity:l.qty}))});if(!Array.isArray(r))r=[r];
+ const ok=r.filter(x=>x.new_stock!==undefined),bad=r.filter(x=>x.new_stock===undefined);
+ ok.forEach(x=>note('Saved: '+x.product_name+'. New stock '+x.new_stock));bad.forEach(x=>note(x.message||'One item was not saved'));
+ S.cart=[]});
+const setStatus=(no,s)=>work(async()=>{const r=await post('shop-status',{invoice_no:no,new_status:s});note(r.invoice_no?r.customer_name+"'s bill is now "+r.status:(r.message||'Not changed'))});
+function modal(title,fields,ok,label){$('mb').innerHTML=`<h2>${title}</h2>`+fields.map(x=>`<label for="f_${x.k}">${x.l}</label>`+(x.sel?`<select id="f_${x.k}">${x.sel.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="f_${x.k}" type="${x.t||'text'}" value="${E(x.v??'')}">`)).join('')+`<div class="row" style="margin-top:14px"><button id="mok">${label}</button><button class="g" onclick="closeM()">Cancel</button></div>`;
+ $('modal').style.display='flex';$('mok').onclick=()=>{const v={};fields.forEach(x=>v[x.k]=$('f_'+x.k).value.trim());if(ok(v)!==false)closeM()}}
+const closeM=()=>$('modal').style.display='none';
+const restock=id=>{const p=prod(id);modal('New stock: '+E(p.product_name),[{k:'q',l:'How many came?',t:'number'}],v=>{const q=Math.floor(+v.q);if(!(q>0))return note('Enter a number above 0.'),false;work(async()=>{const r=await post('shop-restock',{product_id:id,quantity:q});note(r.product_id?r.product_name+' stock is now '+r.stock:(r.message||'Stock was not added'))})},'Add stock')};
+const addExp=()=>modal('Add expense',[{k:'n',l:'Expense name'},{k:'a',l:'Amount',t:'number'},{k:'c',l:'Category',sel:['Rent','Electricity','Salary','Transport','Stock purchase','Other']},{k:'d',l:'Date',t:'date',v:day(new Date())}],v=>{if(!v.n||!(+v.a>0))return note('Enter a name and an amount above 0.'),false;S.exp.unshift({...v,a:+v.a});saveExp();render()},'Save');
+function dl(name,rows){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click()}
+const exportCsv=()=>{const k=['product_id','product_name','tamil_name','category','pack_size','mrp','sell_price','cost_price','stock','min_stock','nov_sales','nov_profit','dec_sales','dec_profit'];dl('bizpilot_products.csv',[k,...S.products.map(p=>k.map(c=>p[c]))])};
+
+/* ---- AI assistant ---- */
+function reply(tx){try{let d=JSON.parse(tx);if(Array.isArray(d))d=d[0];if(d&&d.type!=='item')return String(d.output||d.text||d.message||JSON.stringify(d))}catch(e){}
+ let o='';for(const l of tx.split('\n')){try{const d=JSON.parse(l);if(d.type==='item')o+=d.content||''}catch(e){}}return o||tx||'The agent sent an empty reply.'}
+async function send(){const txt=S.draft.trim();if(!txt||S.busy)return;S.draft='';S.chat.push({u:1,t:txt});S.busy=true;render();
+ try{if(!linkOK)throw Error('the Chat URL is not correct');const r=await fetch(CHAT_URL.trim(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'sendMessage',sessionId:S.sid,chatInput:txt})});if(!r.ok)throw Error('n8n returned '+r.status);S.chat.push({t:reply(await r.text())})}
+ catch(e){S.chat.push({bad:1,t:'No answer from n8n ('+e.message+'). Check the numbers before you try again.'})}
+ S.busy=false;await load();$('aiq')&&$('aiq').focus()}
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return note('Voice works only in Chrome or Edge.');const r=new R();r.lang=S.lang;S.rec=true;render();r.onresult=e=>{S.draft=e.results[0][0].transcript;note('Check the text, then press Send.')};r.onerror=e=>note('Voice error: '+e.error);r.onend=()=>{S.rec=false;render();$('aiq')&&$('aiq').focus()};r.start()}
+
+/* ---- pages ---- */
+const stat=(l,v,c='')=>`<div class="card"><div class="mut">${l}</div><div class="stat ${c}">${v}</div></div>`;
+const bars=rows=>{const m=Math.max(...rows.map(r=>r[1]),1);return rows.map(r=>`<div style="margin:8px 0"><div class="mut" style="display:flex;justify-content:space-between;gap:8px"><span>${E(r[0])}</span><span>${inr(r[1])}</span></div><div class="bar" style="width:${r[1]/m*100}%"></div></div>`).join('')};
+const two='style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))"';
+const none=t=>`<span class="mut">${t}</span>`,dis=()=>S.busy||!S.live?'disabled':'';
+const billRow=(b,btn)=>`<div class="row" style="margin:10px 0"><span style="flex:1;min-width:170px"><b>${E(b.customer_name)}</b> <span class="mut">${E(b.invoice_no)}</span><br><span class="mut">${E(b.items)}</span></span><b>${inr(b.total_amount)}</b>${btn}</div>`;
+const P={
+dash(){const low=S.products.filter(p=>st(p)=='low'),out=S.products.filter(p=>st(p)=='out'),t=todaySales(),top=[...S.products].sort((a,b)=>b.dec_sales-a.dec_sales).slice(0,5);
+ return `<h1>Dashboard</h1><div class="row"><button onclick="go('bill')">New sale</button><button class="g" onclick="go('cust')">Credit bills</button><button class="g" onclick="go('ai')">AI assistant</button></div>
+ <div class="grid">${stat("Today's sales",inr(tot(t,'amount')))}${stat("Today's gross profit",inr(tot(t,'profit')))}${stat('Money to collect',inr(tot(by('Unpaid'),'total_amount')),'bad')}${stat('Bills to approve',by('Draft').length)}${stat('December sales',inr(tot(S.products,'dec_sales')))}${stat('December gross profit',inr(tot(S.products,'dec_profit')))}${stat('Low stock',low.length)}${stat('Out of stock',out.length)}</div>
+ <div class="grid" ${two}><div class="card"><h2>Refill reminders</h2>${[...out,...low].map(p=>`<div class="row" style="margin:6px 0"><span style="flex:1">${E(p.product_name)} <span class="tag ${st(p)}">${p.stock} left</span></span><button class="g" ${dis()} onclick="restock('${E(p.product_id)}')">Restock</button></div>`).join('')||none('All products are stocked.')}</div>
+ <div><div class="card"><h2>Top sales in December</h2>${bars(top.map(p=>[p.product_name,+p.dec_sales]))}</div><div class="card"><h2>Recent sales</h2>${S.sales.slice(0,6).map(s=>`<div class="row" style="margin:6px 0"><span style="flex:1">${E(s.product_name)} × ${E(s.quantity)} <span class="mut">${E(s.sale_date)}</span></span><b>${inr(s.amount)}</b></div>`).join('')||none('No sales yet.')}</div></div></div>`},
+inv(){const q=S.q.toLowerCase(),cats=[...new Set(S.products.map(p=>p.category))].sort();let L=S.products.filter(p=>(!S.cat||p.category==S.cat)&&[p.product_name,p.tamil_name,p.brand,p.product_id].join(' ').toLowerCase().includes(q));
+ L.sort((a,b)=>S.sort=='stock'?a.stock-b.stock:S.sort=='price'?b.sell_price-a.sell_price:a.product_name.localeCompare(b.product_name));
+ return `<h1>Products</h1><div class="row"><input id="q" aria-label="Search" placeholder="Search name, Tamil name or ID" value="${E(S.q)}" oninput="S.q=this.value;render()"><select aria-label="Category" onchange="S.cat=this.value;render()"><option value="">All categories</option>${cats.map(c=>`<option ${c==S.cat?'selected':''}>${E(c)}</option>`).join('')}</select><select aria-label="Sort" onchange="S.sort=this.value;render()">${[['name','Sort: name'],['stock','Sort: low stock first'],['price','Sort: price']].map(o=>`<option value="${o[0]}" ${o[0]==S.sort?'selected':''}>${o[1]}</option>`).join('')}</select><button class="g" onclick="exportCsv()">Export CSV</button></div>
+ <div class="card tw"><table><tr><th>ID</th><th>Product</th><th>Pack</th><th>MRP</th><th>Price</th><th>Cost</th><th>Stock</th><th>Status</th><th></th></tr>${L.map(p=>`<tr><td>${E(p.product_id)}</td><td>${E(p.product_name)}<div class="mut">${E(p.tamil_name)}</div></td><td>${E(p.pack_size)}</td><td>${p.mrp}</td><td>${p.sell_price}</td><td>${p.cost_price}</td><td>${p.stock}</td><td><span class="tag ${st(p)}">${stL[st(p)]}</span></td><td><button class="g" ${dis()} onclick="restock('${E(p.product_id)}')">Restock</button></td></tr>`).join('')}</table></div>`},
+bill(){const ls=lines(),bad=ls.some(l=>l.qty>+l.p.stock),q=S.q.toLowerCase(),R=q?S.products.filter(p=>[p.product_name,p.tamil_name,p.product_id].join(' ').toLowerCase().includes(q)).slice(0,6):[];
+ return `<h1>New sale</h1><div class="grid" ${two}><div class="card"><h2>Find products</h2><input id="q" aria-label="Search products" placeholder="Type a name, like sugar or sakkarai" value="${E(S.q)}" oninput="S.q=this.value;render()">${R.map(p=>`<div class="row" style="margin:8px 0"><span style="flex:1">${E(p.product_name)} <span class="mut">${E(p.pack_size)} · ${inr(p.sell_price)}</span><br><span class="tag ${st(p)}">${p.stock} in stock</span></span><button ${+p.stock<1?'disabled':''} onclick="addCart('${E(p.product_id)}')">Add</button></div>`).join('')}</div>
+ <div class="card"><h2>Cart</h2>${ls.map(l=>`<div style="margin:8px 0"><div class="row" style="margin:0"><span style="flex:1">${E(l.p.product_name)}</span><input aria-label="Quantity" type="number" min="1" style="width:70px;flex:none;min-width:0" value="${l.qty}" onchange="setQty('${E(l.p.product_id)}',this.value)"><b>${inr(l.qty*l.p.sell_price)}</b><button class="g" aria-label="Remove" onclick="rmCart('${E(l.p.product_id)}')">✕</button></div>${l.qty>+l.p.stock?`<div class="bad"><b>Not enough stock.</b> Only ${l.p.stock} left.</div>`:''}</div>`).join('')||none('Search a product and click Add.')}
+ <div class="stat" style="margin:10px 0">Total ${inr(cartTotal())}</div><label><input type="checkbox" style="width:auto" ${S.borrow?'checked':''} onchange="S.borrow=this.checked;render()"> Customer will pay later</label>${S.borrow?`<input id="bn" aria-label="Customer name" placeholder="Customer name" value="${E(S.bname)}" oninput="S.bname=this.value" style="margin-top:8px">`:''}
+ <button style="width:100%;margin-top:12px" ${S.busy||!S.live||!ls.length||bad?'disabled':''} onclick="checkout()">${S.busy?'Saving...':S.borrow?'Make credit bill':'Complete sale'}</button></div></div>`},
+cust(){const un=by('Unpaid'),who={};un.forEach(b=>who[b.customer_name]=(who[b.customer_name]||0)+(+b.total_amount||0));const b=(x,l,s)=>`<button ${dis()} onclick="setStatus('${E(x.invoice_no)}','${s}')">${l}</button>`,list=(t,a,f,e)=>`<div class="card"><h2>${t}</h2>${a.map(f).join('')||none(e)}</div>`;
+ return `<h1>Credit bills</h1><div class="grid">${stat('Money to collect',inr(tot(un,'total_amount')),'bad')}${stat('Customers who have not paid',Object.keys(who).length)}${stat('Waiting for approval',by('Draft').length)}</div>
+ ${list('Who has to pay',Object.entries(who).sort((a,b)=>b[1]-a[1]),w=>`<div class="row" style="margin:6px 0"><span style="flex:1">${E(w[0])}</span><b class="bad">${inr(w[1])}</b></div>`,'Everyone has paid.')}${list('Waiting for approval',by('Draft'),x=>billRow(x,b(x,'Approve','Unpaid')),'No draft bills.')}${list('Not paid',un,x=>billRow(x,b(x,'Mark paid','Paid')),'No unpaid bills.')}${list('Paid',by('Paid'),x=>billRow(x,'<span class="ok">Paid</span>'),'No paid bills yet.')}`},
+ana(){const c={};S.products.forEach(p=>c[p.category]=(c[p.category]||0)+(+p.dec_sales||0));const slow=S.products.filter(p=>+p.stock>0).sort((a,b)=>a.dec_qty_sold-b.dec_qty_sold).slice(0,5);
+ return `<h1>Reports</h1><div class="grid">${stat('November sales',inr(tot(S.products,'nov_sales')))}${stat('November gross profit',inr(tot(S.products,'nov_profit')))}${stat('December sales',inr(tot(S.products,'dec_sales')))}${stat('December gross profit',inr(tot(S.products,'dec_profit')))}</div><div class="grid" ${two}><div class="card"><h2>December sales by category</h2>${bars(Object.entries(c).sort((a,b)=>b[1]-a[1]))}</div><div class="card"><h2>Slow products in December</h2>${slow.map(p=>`<div class="row" style="margin:6px 0"><span style="flex:1">${E(p.product_name)}</span><b>${p.dec_qty_sold} sold</b></div>`).join('')}</div></div>`},
+exp(){return `<h1>Expenses</h1><p class="mut">Expenses are saved only in this browser, not in n8n.</p><div class="row"><button onclick="addExp()">Add expense</button><b>Total ${inr(tot(S.exp,'a'))}</b></div><div class="card tw"><table><tr><th>Date</th><th>Name</th><th>Category</th><th>Amount</th><th></th></tr>${S.exp.map((e,i)=>`<tr><td>${E(e.d)}</td><td>${E(e.n)}</td><td>${E(e.c)}</td><td>${inr(e.a)}</td><td><button class="g" onclick="S.exp.splice(${i},1);saveExp();render()">Delete</button></td></tr>`).join('')||`<tr><td colspan="5">${none('No expenses yet.')}</td></tr>`}</table></div>`},
+ai(){return `<h1>AI assistant</h1><div class="card"><div class="chat" id="chat" style="height:min(50vh,440px)">${S.chat.map(m=>`<div class="msg ${m.u?'u':''} ${m.bad?'bad':''}" style="white-space:pre-wrap">${E(m.t)}</div>`).join('')||none('Try: "I sold 2 kg onion" or "Ravi took 2 sugar, he will pay later"')}${S.busy?'<div class="msg mut">Working...</div>':''}</div><div class="row" style="margin-top:10px"><input id="aiq" aria-label="Message" placeholder="Type in Tamil, English or Tanglish" value="${E(S.draft)}" oninput="S.draft=this.value" onkeydown="if(event.key=='Enter')send()"><button ${S.busy?'disabled':''} onclick="send()">Send</button></div><div class="row" style="margin:0"><select aria-label="Voice language" style="flex:none;width:130px" onchange="S.lang=this.value"><option value="en-IN">English</option><option value="ta-IN" ${S.lang=='ta-IN'?'selected':''}>தமிழ்</option></select><button class="${S.rec?'':'g'}" onclick="mic()">${S.rec?'● Listening...':'🎤 Speak'}</button></div></div>`}};
+const NAV=[['dash','Dashboard','▦'],['ai','Assistant','✦'],['bill','New sale','+'],['cust','Credit bills','₹'],['inv','Products','▤'],['ana','Reports','▲'],['exp','Expenses','⊖']];
+const go=p=>{S.page=p;S.q='';render();load()};
+function render(){const a=document.activeElement,f=a&&a.id,pos=f&&a.selectionStart;
+ $('nav').innerHTML='<b>BizPilot</b>'+NAV.map(n=>`<a class="${S.page==n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[2]}</span>${n[1]}</a>`).join('');
+ $('main').innerHTML=(S.live?'':`<div class="card"><b class="bad">Not connected to n8n</b><br>${E(S.err)}<br><button class="g" style="margin-top:8px" onclick="load()">Try again</button></div>`)+P[S.page]();
+ if(f&&$(f)){$(f).focus();try{$(f).setSelectionRange(pos,pos)}catch(e){}}const c=$('chat');if(c)c.scrollTop=1e9}
+$('modal').onclick=e=>{if(e.target.id=='modal')closeM()};
+render();load();setTimeout(()=>{$('splash').style.opacity=0;setTimeout(()=>$('splash').remove(),500)},1200);
+</script></body></html>

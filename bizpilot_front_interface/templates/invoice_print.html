@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice {{ bill.bill_number }} · {{ bill.supplier_name }}</title>
+<style>
+  :root{--ink:#1f1d36;--muted:#6b6886;--line:#e3e1ef;--accent:#6d63d6}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eeedf5;font-family:"Inter","Segoe UI",system-ui,sans-serif;color:var(--ink);font-size:13.5px}
+  .toolbar{max-width:820px;margin:20px auto 0;display:flex;justify-content:space-between;gap:10px}
+  .toolbar a,.toolbar button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+  .toolbar button{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .sheet{max-width:820px;margin:14px auto 40px;background:#fff;padding:44px 48px;border-radius:6px;box-shadow:0 8px 30px rgba(31,29,54,.08)}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:22px;border-bottom:3px solid var(--accent)}
+  .shop h1{margin:0 0 6px;font-size:22px;letter-spacing:-.01em}
+  .shop div{color:var(--muted);line-height:1.5}
+  .title{text-align:right}
+  .title h2{margin:0;font-size:24px;letter-spacing:.08em;color:var(--accent)}
+  .title .badge{display:inline-block;margin-top:8px;background:#e5f6ee;color:#1f9d6b;font-weight:700;font-size:11px;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+  .meta{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin:24px 0}
+  .box h3{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .box .big{font-size:16px;font-weight:700}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+  .kv span:nth-child(odd){color:var(--muted)} .kv span:nth-child(even){font-weight:600;text-align:right}
+  table{width:100%;border-collapse:collapse;margin-top:6px}
+  thead th{background:#f4f3fb;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 10px;text-align:left}
+  th.r,td.r{text-align:right}
+  td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  td .sm{color:var(--muted);font-size:12px;margin-top:2px}
+  .sum{display:flex;justify-content:space-between;gap:30px;margin-top:20px}
+  .words{flex:1;color:var(--muted);line-height:1.5;padding-top:6px}
+  .words b{display:block;color:var(--ink);margin-top:3px}
+  .tot{width:290px}
+  .tot div{display:flex;justify-content:space-between;padding:6px 0}
+  .tot .g{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font-size:18px;font-weight:800}
+  .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:50px;color:var(--muted);font-size:12px}
+  .sign{text-align:center;min-width:200px}
+  .sign div{border-top:1px solid var(--ink);padding-top:6px;margin-top:40px;color:var(--ink);font-weight:600}
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;max-width:none;padding:18px 8px;border-radius:0}
+    thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @page{size:A4;margin:14mm}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span style="display:flex;gap:8px"><a href="/home">← Home</a><a href="/invoice">+ New purchase bill</a></span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<div class="sheet">
+  <div class="top">
+    <div class="shop">
+      <h1>{{ shop.name }}</h1>
+      <div>{{ shop.address }}{% if shop.phone %}<br>Ph: {{ shop.phone }}{% endif %}{% if shop.gstin %}<br>GSTIN: {{ shop.gstin }}{% endif %}</div>
+    </div>
+    <div class="title">
+      <h2>PURCHASE INVOICE</h2>
+      <span class="badge">STOCK UPDATED</span>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div class="box">
+      <h3>Supplier</h3>
+      <div class="big">{{ bill.supplier_name }}</div>
+    </div>
+    <div class="box kv">
+      <span>Invoice no.</span><span>{{ bill.bill_number }}</span>
+      <span>Invoice date</span><span>{{ bill.bill_date }}</span>
+      <span>Entry ref.</span><span>#{{ '%05d' % bill.id }}</span>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:6%">#</th><th>Item</th><th class="r" style="width:11%">Qty</th><th class="r" style="width:16%">Rate</th><th class="r" style="width:18%">Amount</th></tr></thead>
+    <tbody>
+    {% for it in items %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ it.matched_product_name }}
+          <div class="sm">{{ it.product_id }}{% if it.pack_size %} · {{ it.pack_size }}{% endif %}{% if it.tamil_name %} · {{ it.tamil_name }}{% endif %}</div></td>
+        <td class="r">{{ (it.qty|int) if it.qty == (it.qty|int) else it.qty }}</td>
+        <td class="r">₹{{ '{:,.2f}'.format(it.unit_price) }}</td>
+        <td class="r">₹{{ '{:,.2f}'.format(it.line_total) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="sum">
+    <div class="words">Amount in words<b>{{ words }}</b></div>
+    <div class="tot">
+      <div><span>Subtotal</span><span>₹{{ '{:,.2f}'.format(bill.subtotal) }}</span></div>
+      {% if discount %}<div><span>Discount</span><span>− ₹{{ '{:,.2f}'.format(discount) }}</span></div>{% endif %}
+      <div><span>GST / Tax</span><span>₹{{ '{:,.2f}'.format(bill.tax_amount) }}</span></div>
+      <div class="g"><span>Total</span><span>₹{{ '{:,.2f}'.format(bill.total_amount) }}</span></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>{{ items|length }} item{{ '' if items|length == 1 else 's' }} · Generated by BizPilot on {{ printed_on }}</div>
+    <div class="sign"><div>Received by</div></div>
+  </div>
+</div>
+</body>
+</html>

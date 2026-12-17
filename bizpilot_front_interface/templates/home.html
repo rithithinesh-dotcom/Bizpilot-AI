@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ shop.shop_name }} · BizPilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/bizpilot.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="{{ url_for('home') }}"><div class="mark">₹</div> BizPilot</a>
+  <div class="who">
+    <div class="meta"><b>{{ shop.shop_name }}</b><span>{{ shop.owner_name }}</span></div>
+    <div class="avatar">{{ initials }}</div>
+    <a class="link" href="{{ url_for('logout') }}">Log out</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="home-grid">
+
+    <!-- Shop & shopkeeper profile -->
+    <aside class="card profile">
+      <div class="top">
+        <div class="avatar lg">{{ initials }}</div>
+        <div>
+          <h3>{{ shop.shop_name }}</h3>
+          <span class="type">{{ shop.shop_type or 'Provision Store' }}</span>
+        </div>
+      </div>
+      <div class="kv">
+        <div><span class="k">👤</span><div><small>Shopkeeper</small><span>{{ shop.owner_name }}</span></div></div>
+        <div><span class="k">📱</span><div><small>Mobile</small><span>+91 {{ shop.phone[:5] }} {{ shop.phone[5:] }}</span></div></div>
+        {% if shop.address %}<div><span class="k">📍</span><div><small>Address</small><span>{{ shop.address }}</span></div></div>{% endif %}
+        {% if shop.gstin %}<div><span class="k">🧾</span><div><small>GSTIN</small><span>{{ shop.gstin }}</span></div></div>{% endif %}
+        {% if shop.since_year %}<div><span class="k">🏪</span><div><small>Running since</small><span>{{ shop.since_year }}</span></div></div>{% endif %}
+      </div>
+    </aside>
+
+    <!-- Choose today's work -->
+    <main>
+      <div class="greet">
+        <h1>{{ greeting }}, {{ shop.owner_name.split(' ')[-1] }} 👋</h1>
+        <p>{{ today }}</p>
+      </div>
+
+      <p class="question">What would you like to do?</p>
+      <div class="choices">
+
+        <a class="choice credit" href="{{ url_for('credit_sales') }}">
+          <span class="big-ic">🧾</span>
+          <span class="badge">Daily · Customers</span>
+          <h2>Daily credit sales</h2>
+          <p>A customer took goods today and will pay later? Record it as a credit bill and track who owes you.</p>
+          <div class="say"><small>Just say</small>“Ramesh bought 2 Ponni rice and 1 sunflower oil”</div>
+          <div class="minis">
+            <div class="mini"><small>Credit given today</small><b>₹{{ '{:,.0f}'.format(stats.today_total) }}</b> <span class="muted">· {{ stats.today_count }} bill{{ '' if stats.today_count == 1 else 's' }}</span></div>
+            <div class="mini"><small>Pending to collect</small><b class="{{ 'warn' if stats.pending_total else '' }}">₹{{ '{:,.0f}'.format(stats.pending_total) }}</b> <span class="muted">· {{ stats.pending_count }}</span></div>
+          </div>
+          <span class="btn go block">Record credit sales →</span>
+        </a>
+
+        <a class="choice stock" href="{{ url_for('invoice_builder') }}">
+          <span class="big-ic">🚚</span>
+          <span class="badge">Bulk · Wholesalers</span>
+          <h2>Bulk stock purchase</h2>
+          <p>Bought goods in bulk from a wholesaler or merchant? Dictate their bill — your stock and prices update automatically.</p>
+          <div class="say"><small>Just say</small>“From Murugan Traders, bill 2045. 25 kg ponni rice at 48, toor dal 10 into 112”</div>
+          <div class="minis">
+            <div class="mini"><small>Purchases this month</small><b>₹{{ '{:,.0f}'.format(stats.month_spend) }}</b> <span class="muted">· {{ stats.month_purchases }}</span></div>
+            <div class="mini"><small>Items low on stock</small><b class="{{ 'warn' if stats.low_stock else '' }}">{{ stats.low_stock }}</b> <span class="muted">to reorder</span></div>
+          </div>
+          <span class="btn go block">Enter purchase bill →</span>
+        </a>
+      </div>
+
+      <div class="more">
+        <span>{% if stats.last_bill %}Last purchase: <b style="color:var(--ink)">{{ stats.last_bill.supplier_name }}</b> · {{ stats.last_bill.bill_date }} · ₹{{ '{:,.2f}'.format(stats.last_bill.total_amount) }}{% else %}No purchase bills yet{% endif %}</span>
+        <a class="link" href="{{ url_for('dashboard') }}">Open full dashboard →</a>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

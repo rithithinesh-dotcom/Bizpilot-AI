@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizPilot · Voice-first shop assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/bizpilot.css') }}">
+</head>
+<body>
+<div class="welcome">
+
+  <!-- ================= LEFT: what BizPilot is ================= -->
+  <section class="hero">
+    <div class="logo"><div class="mark">₹</div> BizPilot</div>
+
+    <h1>Run your shop by <em>voice</em> — credit, stock and bills in one place.</h1>
+    <p class="lead">BizPilot is a smart assistant for neighbourhood provision and grocery shops. Speak in English, தமிழ் or Tanglish:
+      it writes customer credit bills, records bulk purchases from wholesalers, updates your stock and remembers every price you paid.</p>
+
+    <div class="features">
+      <div class="feat"><div class="ic">🧾</div><b>Daily credit sales</b><span>“Ramesh bought 2 Ponni rice and 1 oil” becomes a credit bill in the ledger instantly.</span></div>
+      <div class="feat"><div class="ic">🚚</div><b>Bulk stock purchase</b><span>Dictate a wholesaler’s bill — supplier, invoice no., items and GST — and stock is added.</span></div>
+      <div class="feat"><div class="ic">🔎</div><b>Smart product matching</b><span>Understands local names: sakkarai → sugar, thuvaram paruppu → toor dal.</span></div>
+      <div class="feat"><div class="ic">📈</div><b>Price &amp; stock alerts</b><span>Flags price hikes from suppliers and items running low before you run out.</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><i>1</i> Log in to your shop</div>
+      <div class="step"><i>2</i> Pick credit sales or stock purchase</div>
+      <div class="step"><i>3</i> Speak or type — done</div>
+    </div>
+
+    <div class="foot"><span>🎙 Voice &amp; text</span><span>English · தமிழ் · Tanglish</span><span>Printable invoices</span></div>
+  </section>
+
+  <!-- ================= RIGHT: shop login / register ================= -->
+  <section class="auth">
+    <div class="auth-card">
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="sub" id="authSub">Choose your shop and enter your PIN to continue.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" data-tab="login" class="{{ 'on' if tab != 'register' else '' }}">Log in</button>
+        <button type="button" data-tab="register" class="{{ 'on' if tab == 'register' else '' }}">Register shop</button>
+      </div>
+
+      {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+
+      <!-- LOGIN -->
+      <form id="loginForm" method="post" action="{{ url_for('login') }}" style="display:{{ 'none' if tab == 'register' else 'block' }}">
+        <input type="hidden" name="next" value="{{ next }}">
+        {% if shops %}
+        <label class="lbl">Your shop</label>
+        <div class="shoplist">
+          {% for s in shops %}
+          <button type="button" class="shopcard {{ 'on' if loop.first else '' }}" data-phone="{{ s.phone }}">
+            <div class="avatar">{{ s.initials }}</div>
+            <div class="info">
+              <div class="name">{{ s.shop_name }}</div>
+              <div class="owner">{{ s.owner_name }} · Shopkeeper</div>
+              <div class="small">{{ s.shop_type }}{% if s.address %} · {{ s.address }}{% endif %}{% if s.since_year %} · Since {{ s.since_year }}{% endif %}</div>
+              <div class="small">📱 {{ s.masked_phone }}</div>
+            </div>
+            <div class="tick">✓</div>
+          </button>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="field">
+          <label class="lbl" for="phone">Mobile number</label>
+          <input class="input" id="phone" name="phone" inputmode="numeric" autocomplete="tel" maxlength="14"
+                 placeholder="10-digit mobile number" value="{{ shops[0].phone if shops else '' }}" required>
+        </div>
+        <div class="field">
+          <label class="lbl">PIN</label>
+          <div class="pinrow" id="pinrow">
+            <input inputmode="numeric" maxlength="1" aria-label="PIN digit 1">
+            <input inputmode="numeric" maxlength="1" aria-label="PIN digit 2">
+            <input inputmode="numeric" maxlength="1" aria-label="PIN digit 3">
+            <input inputmode="numeric" maxlength="1" aria-label="PIN digit 4">
+          </div>
+          <input type="hidden" name="pin" id="pin">
+        </div>
+        <button class="btn primary block" type="submit">Enter my shop →</button>
+        <p class="demo">Demo shop: <b>Sri Balaji Provision Store</b> · PIN <b>1234</b></p>
+      </form>
+
+      <!-- REGISTER -->
+      <form id="registerForm" method="post" action="{{ url_for('register') }}" style="display:{{ 'block' if tab == 'register' else 'none' }}">
+        <div class="field"><label class="lbl" for="r_shop">Shop name</label>
+          <input class="input" id="r_shop" name="shop_name" placeholder="e.g. Lakshmi Stores" required></div>
+        <div class="grid2">
+          <div class="field"><label class="lbl" for="r_owner">Shopkeeper name</label>
+            <input class="input" id="r_owner" name="owner_name" placeholder="Your name" required></div>
+          <div class="field"><label class="lbl" for="r_phone">Mobile number</label>
+            <input class="input" id="r_phone" name="phone" inputmode="numeric" maxlength="14" placeholder="10 digits" required></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label class="lbl" for="r_type">Shop type</label>
+            <select class="input" id="r_type" name="shop_type">
+              <option>Provision &amp; Grocery Store</option><option>Supermarket</option><option>Wholesale Merchant</option>
+              <option>Department Store</option><option>Pooja &amp; General Store</option><option>Other</option>
+            </select></div>
+          <div class="field"><label class="lbl" for="r_since">Running since</label>
+            <input class="input" id="r_since" name="since_year" inputmode="numeric" maxlength="4" placeholder="e.g. 2005"></div>
+        </div>
+        <div class="field"><label class="lbl" for="r_addr">Address</label>
+          <input class="input" id="r_addr" name="address" placeholder="Street, area, city"></div>
+        <div class="field"><label class="lbl" for="r_gst">GSTIN (optional)</label>
+          <input class="input" id="r_gst" name="gstin" maxlength="15" placeholder="33ABCDE1234F1Z5"></div>
+        <div class="grid2">
+          <div class="field"><label class="lbl" for="r_pin">Set 4-digit PIN</label>
+            <input class="input" id="r_pin" name="pin" type="password" inputmode="numeric" maxlength="4" required></div>
+          <div class="field"><label class="lbl" for="r_pin2">Confirm PIN</label>
+            <input class="input" id="r_pin2" name="pin2" type="password" inputmode="numeric" maxlength="4" required></div>
+        </div>
+        <button class="btn saffron block" type="submit">Create my shop</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script>
+// Tabs
+const titles = {login: ["Welcome back", "Choose your shop and enter your PIN to continue."],
+                register: ["Register your shop", "Add your shop and shopkeeper details. It takes under a minute."]};
+function showTab(t) {
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  document.getElementById("loginForm").style.display = t === "login" ? "block" : "none";
+  document.getElementById("registerForm").style.display = t === "register" ? "block" : "none";
+  document.getElementById("authTitle").textContent = titles[t][0];
+  document.getElementById("authSub").textContent = titles[t][1];
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+showTab("{{ 'register' if tab == 'register' else 'login' }}");
+
+// Shop cards fill the phone number
+const pins = [...document.querySelectorAll("#pinrow input")];
+document.querySelectorAll(".shopcard").forEach(c => c.onclick = () => {
+  document.querySelectorAll(".shopcard").forEach(x => x.classList.remove("on"));
+  c.classList.add("on");
+  document.getElementById("phone").value = c.dataset.phone;
+  pins.forEach(p => p.value = ""); pins[0].focus();
+});
+
+// PIN boxes: auto-advance, backspace, paste
+pins.forEach((inp, i) => {
+  inp.addEventListener("input", () => {
+    inp.value = inp.value.replace(/\D/g, "").slice(-1);
+    if (inp.value && i < pins.length - 1) pins[i + 1].focus();
+  });
+  inp.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !inp.value && i > 0) pins[i - 1].focus(); });
+  inp.addEventListener("paste", (e) => {
+    const d = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, pins.length);
+    if (d) { e.preventDefault(); d.split("").forEach((ch, k) => pins[k].value = ch); pins[Math.min(d.length, pins.length) - 1].focus(); }
+  });
+});
+document.getElementById("loginForm").addEventListener("submit", (e) => {
+  const pin = pins.map(p => p.value).join("");
+  if (pin.length < 4) { e.preventDefault(); pins[pin.length].focus(); return; }
+  document.getElementById("pin").value = pin;
+});
+</script>
+</body>
+</html>
