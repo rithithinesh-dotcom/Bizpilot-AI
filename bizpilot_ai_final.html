@@ -1,0 +1,596 @@
+<!DOCTYPE html><html lang="en" data-pal="deepocean" data-theme="dark"><head><meta charset="utf-8">
+
+<!-- ===================== PASTE YOUR N8N LINK HERE ===================== -->
+<!-- Put the Chat URL from your "When chat message received" node between the quotes -->
+<script>
+const CHAT_URL = 'https://abdulwahith1.app.n8n.cloud/webhook/ca2b8f13-9b87-4b64-98f0-e8ea4028ab1a/chat';
+</script>
+<!-- ================= DO NOT CHANGE ANYTHING BELOW ===================== -->
+
+<title>BizPilot AI — the AI shop assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2B45">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Manrope:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&family=Hind+Madurai:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Palette: banana leaf + turmeric on cream paper ---------- */
+/* ---------- Colour themes (pick one in Settings → Colour theme) ---------- */
+:root{--side-grad:var(--side);--pri-grad:var(--pri);--acc-grad:var(--acc);--card:#FFFFFF;--bad:#C2410C;--badsoft:#FDE8DD;--ok:#15803D;--oksoft:#E2F3E7;--on-pri:#FFFFFF;
+ --disp:'Fraunces','Hind','Hind Madurai',Georgia,serif;--ui:'Manrope','Hind','Hind Madurai',system-ui,sans-serif;--hand:'Caveat',cursive;--r:18px;--sh:0 1px 2px rgba(20,20,40,.05),0 10px 28px rgba(20,20,40,.06)}
+:root,[data-pal=deepocean]{--side:#0D2B45;--side-grad:linear-gradient(160deg,#0D2B45 0%,#123E58 50%,#1E5A6E 100%);--side-ink:#EEF5F9;--side-mut:#B7D4E6;--pri:#1E5A6E;--pri-grad:linear-gradient(135deg,#0D2B45 0%,#1E5A6E 60%,#2C7A84 100%);--prid:#6BA7A0;--acc:#6BA7A0;--acc-grad:linear-gradient(135deg,#6BA7A0 0%,#B7D4E6 100%);--acc-rgb:107,167,160;--acc-ink:#0D2B45;--acc-deep:#2F6F68;--accsoft:#E2EFEC;--soft:#E3EEF5;--bg:#F5F1E9;--line:#E3DCCD;--ink:#0D2B45;--mut:#5B6E78;--glow-rgb:183,212,230;--due:#DCC8AA;--em-grad:linear-gradient(90deg,#1E5A6E,#6BA7A0)}
+:root[data-theme=dark]{--bg:#0E0F14;--card:#171922;--ink:#EEF0F5;--mut:#9CA0B0;--line:#2A2D3A;--pri:var(--prid);--on-pri:#0E0F14;--soft:rgba(var(--glow-rgb),.14);--accsoft:rgba(var(--acc-rgb),.16);--acc-deep:var(--acc);--bad:#FB923C;--badsoft:rgba(251,146,60,.14);--ok:#4ADE80;--oksoft:rgba(74,222,128,.13);--side:#090A0E;--side-ink:#EEF0F5;--side-mut:#A3A7B7;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#0E0F14;--card:#171922;--ink:#EEF0F5;--mut:#9CA0B0;--line:#2A2D3A;--pri:var(--prid);--on-pri:#0E0F14;--soft:rgba(var(--glow-rgb),.14);--accsoft:rgba(var(--acc-rgb),.16);--acc-deep:var(--acc);--bad:#FB923C;--badsoft:rgba(251,146,60,.14);--ok:#4ADE80;--oksoft:rgba(74,222,128,.13);--side:#090A0E;--side-ink:#EEF0F5;--side-mut:#A3A7B7;color-scheme:dark}}
+
+/* Deep Ocean: #0D2B45 deep ocean · #1E5A6E ocean teal · #6BA7A0 seafoam · #DCC8AA sandy beige · #B7D4E6 light sky */
+:root[data-theme=dark][data-pal=deepocean]{--bg:#0A2034;--card:#0F2B42;--line:#1E4359;--ink:#EEF5F9;--mut:#9DB8C8;--soft:rgba(183,212,230,.12);--accsoft:rgba(107,167,160,.18);--acc-deep:#9FD0C9;--on-pri:#FFFFFF;--pri:#6BA7A0;--side:#081A2B;--side-grad:linear-gradient(160deg,#071726 0%,#0D2B45 55%,#1E5A6E 100%);--em-grad:linear-gradient(90deg,#6BA7A0,#B7D4E6)}
+@media(prefers-color-scheme:dark){:root[data-theme=auto][data-pal=deepocean]{--bg:#0A2034;--card:#0F2B42;--line:#1E4359;--ink:#EEF5F9;--mut:#9DB8C8;--soft:rgba(183,212,230,.12);--accsoft:rgba(107,167,160,.18);--acc-deep:#9FD0C9;--on-pri:#FFFFFF;--pri:#6BA7A0;--side:#081A2B;--side-grad:linear-gradient(160deg,#071726 0%,#0D2B45 55%,#1E5A6E 100%);--em-grad:linear-gradient(90deg,#6BA7A0,#B7D4E6)}}
+[data-pal=deepocean] body,[data-pal=deepocean] #auth{background:radial-gradient(1100px 620px at 105% -12%,rgba(183,212,230,.6),transparent 62%),radial-gradient(900px 520px at -10% 110%,rgba(220,200,170,.5),transparent 60%),var(--bg);background-attachment:fixed}
+:root[data-theme=dark][data-pal=deepocean] body,:root[data-theme=dark][data-pal=deepocean] #auth{background:radial-gradient(1100px 620px at 105% -12%,rgba(30,90,110,.45),transparent 62%),radial-gradient(900px 520px at -10% 110%,rgba(107,167,160,.14),transparent 60%),var(--bg);background-attachment:fixed}
+[data-pal=deepocean] .hello em,[data-pal=deepocean] .chooser h1 em,[data-pal=deepocean] main h1 em{background:var(--em-grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding-right:.06em}
+[data-pal=deepocean] .leaf h1 em,[data-pal=deepocean] #splash b em{background:linear-gradient(90deg,#6BA7A0,#B7D4E6 60%,#DCC8AA);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+:root[data-theme=dark][data-pal=deepocean] .card:not(.money){background:linear-gradient(180deg,#10304A 0%,#0D263B 100%)}
+[data-pal=deepocean] .tile.hero,[data-pal=deepocean] .money{box-shadow:0 18px 40px rgba(13,43,69,.28)}
+[data-pal=deepocean] .mgrid .v.y{background:linear-gradient(90deg,#6BA7A0,#B7D4E6);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-pal=deepocean] .verdict b,[data-pal=deepocean] .tile.hero .go{color:#DCC8AA}
+[data-pal=deepocean] .khata{background-color:#FFFCF5}
+main a,.chooser a{color:var(--pri)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--ui);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.01em;margin:0}
+h1{font-size:30px;line-height:1.15}h2{font-size:19px;margin-bottom:10px}
+em{font-style:italic}
+.gt{background:var(--acc-grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding-right:.06em}
+.mut{color:var(--mut);font-size:13px}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--pri-grad);color:#fff;border:0;border-radius:12px;padding:9px 15px;cursor:pointer;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .12s,filter .12s}
+.btn:not(.g):not(.acc):not(.wa){color:var(--on-pri)}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn.acc{background:var(--acc-grad);color:var(--acc-ink)}.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.g:hover{border-color:var(--pri)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:10px}.btn.wa{background:#1FA855;color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+input,select,textarea{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 4px var(--soft)}
+label.l{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.row>input,.row>select{flex:1;min-width:120px;width:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:var(--sh)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+.stat .v{font-family:var(--disp);font-size:28px;font-weight:700;line-height:1.1;margin-top:4px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--line)}
+.tag.low,.tag.soon{background:var(--accsoft);color:var(--acc-deep)}
+.tag.out,.tag.late{background:var(--badsoft);color:var(--bad)}.tag.okk{background:var(--oksoft);color:var(--ok)}.tag.draft{background:var(--soft);color:var(--pri)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}.li:last-child{border-bottom:0}.li .grow{flex:1;min-width:0}
+.bar{height:10px;background:var(--acc-grad);border-radius:6px}
+#toast{position:fixed;right:16px;bottom:80px;display:grid;gap:8px;z-index:90}#toast div{background:var(--ink);color:var(--bg);padding:11px 15px;border-radius:12px;max-width:320px;box-shadow:var(--sh);font-weight:600;font-size:14px}
+#modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:80;padding:14px}#modal>div{background:var(--card);border-radius:20px;padding:22px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.chat{overflow:auto}.msg{margin:8px 0;padding:10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);max-width:85%;white-space:pre-wrap}.msg.u{background:var(--pri-grad);color:var(--on-pri);border-color:var(--pri);margin-left:auto}
+
+/* ---------- Entrance (setup · PIN · chooser) ---------- */
+#auth{position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg)}
+.split{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.leaf{background:var(--side-grad);color:var(--side-ink);padding:40px 52px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.leaf::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(var(--acc-rgb),.25) 1.2px,transparent 1.3px);background-size:22px 22px;mask-image:linear-gradient(160deg,#000 0%,transparent 55%);-webkit-mask-image:linear-gradient(160deg,#000 0%,transparent 55%);pointer-events:none}
+.leaf::after{content:"";position:absolute;width:520px;height:520px;right:-180px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,rgba(var(--glow-rgb),.35),transparent 65%);pointer-events:none}
+.leaf>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}.brand i{font-style:normal;width:36px;height:36px;border-radius:11px;background:var(--acc-grad);color:var(--acc-ink);display:grid;place-items:center;font-family:var(--disp);font-size:20px}
+.brand small{font-family:'Hind Madurai';font-weight:500;color:var(--side-mut);font-size:13px;margin-left:4px}
+.leaf h1{font-size:46px;line-height:1.05;margin:46px 0 14px;max-width:540px;color:var(--side-ink);font-weight:500}.leaf h1 em{color:var(--acc);font-weight:500}
+.leaf .lead{color:var(--side-mut);font-size:16px;max-width:500px;margin:0 0 26px}
+.khata{background:#FFFDF6;color:#2a2a24;border-radius:6px 18px 18px 6px;max-width:440px;padding:20px 22px 18px 54px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-1.5deg);
+ background-image:linear-gradient(transparent 31px,#dfe7f1 32px);background-size:100% 32px;background-position:0 14px}
+.khata::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:#e9a3a3}
+.khata::after{content:"";position:absolute;left:12px;top:22px;bottom:22px;width:12px;background:radial-gradient(circle,var(--pri) 4px,transparent 5px) 0 0/12px 32px repeat-y}
+.khata .t{font-family:var(--disp);font-style:italic;font-size:14px;color:#8a8478;height:32px;line-height:32px}
+.entry{font-family:var(--hand);font-size:22px;white-space:nowrap;line-height:32px;height:32px;display:flex;justify-content:space-between;gap:10px;opacity:0;animation:write .6s ease forwards}
+.entry b{font-weight:700}.entry .d{position:relative}
+.entry .d::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:2px;background:var(--pri);transform:scaleX(0);transform-origin:left;animation:strike .5s ease forwards}
+.entry .pill{font-family:var(--ui);font-size:11px;font-weight:800;background:#E2F3E7;color:#15803D;border-radius:99px;padding:0 8px;height:22px;line-height:22px;align-self:center;opacity:0;animation:write .4s ease forwards}
+.entry:nth-child(2){animation-delay:.3s}.entry:nth-child(2) .d::after{animation-delay:1.4s}.entry:nth-child(2) .pill{animation-delay:1.8s}
+.entry:nth-child(3){animation-delay:.8s}.entry:nth-child(3) .d::after{animation-delay:2.1s}.entry:nth-child(3) .pill{animation-delay:2.5s}
+.entry:nth-child(4){animation-delay:1.3s}.entry:nth-child(4) .d::after{animation-delay:2.8s}.entry:nth-child(4) .pill{animation-delay:3.2s}
+@keyframes write{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}@keyframes strike{to{transform:scaleX(1)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:30px}.chips span{border:1px solid color-mix(in srgb,var(--side-ink) 16%,transparent);background:color-mix(in srgb,var(--side-ink) 5%,transparent);border-radius:99px;padding:6px 12px;font-size:12.5px;color:var(--side-mut)}
+.gate{display:flex;align-items:center;justify-content:center;padding:40px 28px}
+.gate .box{width:100%;max-width:420px}
+.hello{font-family:var(--disp);font-size:38px;line-height:1.1;margin:0 0 6px}.hello em{color:var(--pri)}
+.shopc{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:14px;margin:20px 0 22px}
+.av{width:48px;height:48px;border-radius:14px;background:var(--accsoft);color:var(--acc-deep);display:grid;place-items:center;font-weight:800;font-size:17px;flex-shrink:0}
+.dots{display:flex;gap:14px;justify-content:center;margin:6px 0 18px}.dots span{width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);transition:.15s}.dots span.f{background:var(--pri);border-color:var(--pri);transform:scale(1.1)}
+.dots.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button{height:62px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-size:22px;font-weight:700;cursor:pointer;font-family:var(--ui)}
+.pad button:hover{border-color:var(--pri);background:var(--soft)}.pad button.go{background:var(--pri-grad);border-color:var(--pri);color:var(--on-pri)}
+.linkb{background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;font-size:13px;padding:0}
+.chooser{max-width:1060px;margin:0 auto;padding:34px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.tile{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:22px;cursor:pointer;box-shadow:var(--sh);transition:transform .16s,border-color .16s;display:flex;flex-direction:column;min-height:220px;overflow:hidden}
+.tile:hover{transform:translateY(-3px);border-color:var(--pri)}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.tile h3{font-size:21px;margin-bottom:4px}.tile .ta{font-family:'Hind Madurai';color:var(--mut);font-size:14px;margin-bottom:8px}
+.tile p{margin:0;color:var(--mut);font-size:14px}.tile .go{margin-top:auto;padding-top:14px;font-weight:800;color:var(--pri)}
+.tile.hero{background:var(--side-grad);color:var(--side-ink);border-color:var(--side)}.tile.hero p,.tile.hero .ta{color:var(--side-mut)}.tile.hero .go{color:var(--acc)}
+
+/* ---------- App shell ---------- */
+#app{display:flex;min-height:100vh}
+nav{width:236px;padding:20px 14px;background:var(--side-grad);color:var(--side-ink);position:sticky;top:0;height:100vh;flex-shrink:0;display:flex;flex-direction:column;gap:2px}
+nav .brand{padding:2px 8px 22px;color:var(--side-ink)}
+nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;cursor:pointer;color:var(--side-mut);font-weight:600;font-size:14.5px}
+nav a span{width:20px;text-align:center}nav a:hover{background:color-mix(in srgb,var(--side-ink) 8%,transparent);color:var(--side-ink)}nav a.on{background:var(--acc-grad);color:var(--acc-ink)}
+nav .foot{margin-top:auto;border-top:1px solid color-mix(in srgb,var(--side-ink) 10%,transparent);padding:14px 8px 0;font-size:13px}
+nav .foot b{display:block;color:var(--side-ink);font-size:14px}nav .foot .row{margin:10px 0 0}
+nav .foot button{background:color-mix(in srgb,var(--side-ink) 10%,transparent);color:var(--side-ink);border:0;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:700;font-size:12.5px}
+main{flex:1;padding:26px 30px 40px;min-width:0;max-width:1180px}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.ph .sub{color:var(--mut);margin-top:4px}
+.money{background:var(--side-grad);color:var(--side-ink);border:0;position:relative;overflow:hidden}
+.money::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(var(--acc-rgb),.18) 1.2px,transparent 1.3px);background-size:20px 20px;-webkit-mask-image:linear-gradient(110deg,transparent 40%,#000);mask-image:linear-gradient(110deg,transparent 40%,#000)}
+.money>*{position:relative}.money .mut{color:var(--side-mut)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin:14px 0 16px}
+.mgrid .v{font-family:var(--disp);font-size:34px;font-weight:700;line-height:1.05}.mgrid .v.y{color:var(--acc)}.mgrid .v.r{color:var(--due)}
+.split-bar{display:flex;height:12px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--side-ink) 12%,transparent)}.split-bar i{display:block;height:100%}
+.verdict{margin-top:14px;font-size:15px;color:var(--side-ink)}.verdict b{color:var(--acc)}
+.mic{width:54px;height:54px;border-radius:50%;border:0;background:var(--acc-grad);color:var(--acc-ink);font-size:22px;cursor:pointer;flex-shrink:0}.mic.on{background:var(--bad);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,56,11,.5)}100%{box-shadow:0 0 0 14px rgba(180,56,11,0)}}
+.banner{background:var(--badsoft);border:1px solid var(--bad);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+
+@media(max-width:980px){.split{grid-template-columns:1fr}.leaf{padding:28px 22px 30px}.leaf h1{font-size:34px;margin-top:26px}.khata{display:none}.chips{display:none}.gate{padding:28px 18px 40px}}
+@media(max-width:760px){#app{display:block}nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;height:auto;flex-direction:row;overflow-x:auto;padding:6px;z-index:30;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));gap:2px}
+ nav .brand,nav .foot{display:none}nav a{flex-direction:column;gap:2px;font-size:10.5px;padding:6px 10px;white-space:nowrap}main{padding:18px 14px 96px}h1{font-size:25px}.li{flex-wrap:wrap}.li .grow{min-width:150px}.li>.btn{flex:1 1 auto}.leaf h1{font-size:30px}.hello{font-size:30px}}
+@media print{nav,#toast,.btn{display:none!important}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.entry,.entry .pill{opacity:1}}
+/* ---------- Opening sequence (English only): Credit. → STOCK. → cash in hand. → BizPilot AI ---------- */
+#splash{position:fixed;inset:0;background:var(--side-grad);color:var(--side-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;transition:opacity .6s ease;cursor:pointer;overflow:hidden;text-align:center;padding:20px}
+#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 420px at 80% 10%,rgba(183,212,230,.22),transparent 60%),radial-gradient(620px 380px at 10% 95%,rgba(220,200,170,.18),transparent 60%);pointer-events:none}
+#splash::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(183,212,230,.18) 1.2px,transparent 1.3px);background-size:24px 24px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000,transparent 70%);pointer-events:none}
+#splash>*{position:relative;z-index:1}
+.sp-stage{position:absolute!important;left:0;right:0;top:50%;height:0}
+.sp-stage span{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);opacity:0;white-space:nowrap;line-height:1.1}
+.sw1{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(58px,10vw,110px);background:linear-gradient(90deg,#6BA7A0,#B7D4E6);-webkit-background-clip:text;background-clip:text;color:transparent;animation:spA 1.05s .1s ease both}
+.sw2{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:.42em;padding-left:.42em;font-size:clamp(34px,6vw,62px);color:#DCC8AA;animation:spB 1.05s 1s ease both}
+.sw3{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(56px,9vw,96px);color:#B7D4E6;animation:spC 1.15s 1.9s ease both}
+@keyframes spA{0%{opacity:0;transform:translateY(-50%) scale(.82)}25%{opacity:1;transform:translateY(-50%) scale(1)}75%{opacity:1;transform:translateY(-50%) scale(1.02)}100%{opacity:0;transform:translateY(-50%) scale(1.1)}}
+@keyframes spB{0%{opacity:0;transform:translate(70px,-50%)}25%,75%{opacity:1;transform:translate(0,-50%)}100%{opacity:0;transform:translate(-70px,-50%)}}
+@keyframes spC{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(-50%) rotate(-4deg)}40%{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(-50%) rotate(-4deg)}78%{opacity:1;transform:translateY(-50%) rotate(-4deg)}100%{opacity:0;transform:translateY(-70%) rotate(-4deg)}}
+.sp-logo{display:flex;align-items:center;gap:14px;opacity:0;animation:spL .9s 2.95s cubic-bezier(.2,.8,.2,1) both}
+.sp-logo i{font-style:normal;width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,#6BA7A0,#B7D4E6);color:#0D2B45;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:40px;font-weight:700;box-shadow:0 14px 40px rgba(107,167,160,.35)}
+.sp-logo b{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(48px,8vw,76px);letter-spacing:-.02em;color:#EEF5F9}
+.sp-logo b em{font-style:italic;background:linear-gradient(90deg,#6BA7A0,#B7D4E6 60%,#DCC8AA);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.sp-logo .ai{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(16px,2.2vw,22px);letter-spacing:.12em;padding:6px 12px;border-radius:10px;background:linear-gradient(135deg,#DCC8AA,#B7D4E6);color:#0D2B45;align-self:flex-start;margin-top:10px;animation:spP .55s 3.45s cubic-bezier(.3,1.6,.5,1) both}
+.sp-tag{font-family:'Fraunces',Georgia,serif;font-size:clamp(17px,2.4vw,24px);color:#B7D4E6;margin:18px 0 0;opacity:0;animation:spT .8s 3.5s ease both}
+.sp-tag em{font-style:italic;color:#DCC8AA}
+.sp-sub{font-family:'Manrope',sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(238,245,249,.6);margin-top:10px;opacity:0;animation:spT .8s 3.75s ease both}
+.sp-bar{position:absolute!important;bottom:64px;width:190px;height:3px;background:rgba(183,212,230,.2);border-radius:3px;overflow:hidden}.sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6BA7A0,#B7D4E6,#DCC8AA);animation:spF 4.5s linear forwards}
+.sp-skip{position:absolute!important;bottom:30px;font-family:'Manrope',sans-serif;font-size:12px;color:rgba(238,245,249,.55)}
+@keyframes spL{from{opacity:0;transform:scale(.86);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes spP{from{opacity:0;transform:scale(.2) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes spT{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spF{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.sp-stage{display:none}.sp-logo,.sp-logo .ai,.sp-tag,.sp-sub{opacity:1!important;animation:none!important}}
+/* ---------- BizPilot AI badge, language picker ---------- */
+.brand .ai{font-family:var(--ui);font-size:11px;font-weight:800;letter-spacing:.1em;padding:3px 7px;border-radius:7px;background:var(--acc-grad);color:var(--acc-ink);margin-left:-3px;align-self:center;line-height:1.3}
+.leaf .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--side-mut);margin:44px 0 0;font-weight:700}
+.leaf .kicker+h1{margin-top:12px}
+.langs{display:inline-flex;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px;margin-bottom:18px}
+.langs button{border:0;background:none;padding:6px 13px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px;color:var(--mut);font-family:'Manrope','Hind','Hind Madurai',sans-serif}
+.langs button:hover{color:var(--ink)}.langs button.on{background:var(--pri-grad);color:#fff}
+.top .langs,.langs.sm{margin:0}
+nav .foot button.on{background:var(--acc-grad);color:var(--acc-ink)}
+</style></head><body>
+<div id="splash" lang="en" onclick="hideSplash()" role="presentation">
+ <div class="sp-stage" aria-hidden="true"><span class="sw1">Credit.</span><span class="sw2">STOCK.</span><span class="sw3">cash in hand.</span></div>
+ <div class="sp-logo"><i>₹</i><b>Biz<em>Pilot</em></b><span class="ai">AI</span></div>
+ <p class="sp-tag">Your shop's money, <em>finally</em> in one place.</p>
+ <p class="sp-sub">Speaks English · Hindi · Tamil</p>
+ <div class="sp-bar"><i></i></div><small class="sp-skip">Tap anywhere to skip</small>
+</div>
+<div id="auth"></div>
+<div id="app" style="display:none"><nav id="nav"></nav><main id="main"></main></div>
+<div id="toast"></div><div id="modal"><div id="mb"></div></div>
+<script>
+/* Shop data (products, credit bills, sales, expenses) lives in n8n.
+   Things n8n has no place for yet — shop profile & PIN, customer phone numbers, part-payments,
+   supplier bills and dues — are kept in this browser (localStorage). Use Settings → Backup to save them. */
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+(+n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+const r2=n=>Math.round((+n||0)*100)/100;
+const linkOK=/^https:\/\/[^/]+\/webhook\/[^/]+\/chat\/?$/.test(CHAT_URL.trim());
+const BASE=linkOK?new URL(CHAT_URL.trim()).origin+'/webhook/':'';
+const day=d=>new Date(new Date(d).getTime()+198e5).toISOString().slice(0,10);
+const TODAY=()=>day(new Date());
+const addDays=(d,n)=>day(new Date(Date.parse(d)+n*864e5));
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5)+1;
+const tot=(a,k)=>a.reduce((t,x)=>t+(+x[k]||0),0);
+const key=n=>String(n||'').trim().toLowerCase();
+
+/* ---------- local store ---------- */
+const LS='bizpilot.v5';
+const D=Object.assign({shop:null,lang:'en',theme:'dark',pal:'deepocean',credit:{},phones:{},payments:[],purchases:[]},(()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}})());
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){note('Could not save on this device.')}};
+D.pal='deepocean';
+function applyPal(){const r=document.documentElement;r.dataset.theme=D.theme||'auto';r.dataset.pal=D.pal||'deepocean';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(r).getPropertyValue('--side').trim()}
+applyPal();
+
+const S={view:D.shop?'lock':'setup',page:'dash',pin:'',fails:0,lockUntil:0,products:[],bills:[],sales:[],exp:[],expErr:'',from:'',to:'',cart:[],chat:[],draft:'',q:'',cat:'',sort:'name',borrow:false,bname:'',busy:false,live:false,err:'Loading...',rec:'',lang:'en-IN',vlang:'',sid:'bp-'+Math.random().toString(36).slice(2),
+ pb:null,bq:'',cf:'due',cl:[]};
+S.to=TODAY();S.from=S.to.slice(0,8)+'01';
+const newPB=()=>({supplier:'',bill_no:'',date:TODAY(),due:addDays(TODAY(),7),paid:'',lines:[],quick:''});S.pb=newPB();
+
+/* ---------- words: English · हिन्दी · தமிழ் (Settings or the entrance screens switch these) ---------- */
+const LANGS=[['en','English'],['hi','हिन्दी'],['ta','தமிழ்']];
+const LOC={en:'en-IN',hi:'hi-IN',ta:'ta-IN'};
+const T={
+en:{dash:"Today's money",ai:'Assistant',bill:'New sale',cust:'Customer credit',buy:'Stock purchase',inv:'Products',ana:'Reports',exp:'Net profit',set:'Settings',
+ collect:'Customers owe you',owe:'You owe suppliers',week:'Due to suppliers in 7 days',gap:'This week after collecting',chase:'Collect from these first',remind:'Remind',pay:'Record payment',lock:'Lock',
+ creditSale:'Credit sale',cashSale:'Cash sale',stockBuy:'Stock purchase',checkMoney:"Today's money",whatNow:'What are you doing right now?',
+ language:'Language',hello:'Vanakkam',enterPin:'Enter your PIN to open the shop.',forgot:'Forgot PIN?',wait:'Too many wrong tries. Wait {s} seconds.',wrongPin:'Wrong PIN.',
+ setupStep:'Step 1 of 1',setupTitle:'Set up your',setupWord:'shop',setupSub:'Takes under a minute. Your PIN locks BizPilot AI on this device.',
+ shopName:'Shop name',keeper:'Shopkeeper',mobile:'Mobile',area:'Area / town',shopType:'Shop type',pin4:'4-digit PIN',pinAgain:'Repeat PIN',openShop:'Open my shop →',
+ gm:'Good morning',ga:'Good afternoon',ge:'Good evening',
+ creditDesc:'Customer takes goods now and pays later. Make a credit bill.',buyDesc:'Bulk goods from a wholesaler or merchant. Adds stock and tracks what you owe them.',
+ cashDesc:'Customer pays now. Stock goes down, sale is saved.',moneyDesc:'Who owes you, what you owe suppliers, and who to collect from first.',
+ start:'Start →',open:'Open →',talkAi:'Or just talk to the assistant →',customers:'customers',dueWeek:'due this week',
+ cashflow:'Cash-flow check',enough:'enough to pay this week',short:'short — collect more or delay',noDue:'No supplier payments due this week.',
+ coverMsg:"Collect {a} from {names} to cover this week's supplier payments.",shortMsg:'Even if every customer pays, you are {x} short this week. Ask suppliers for more time.',
+ supDues:'Supplier dues',noSupDues:'No supplier dues. Record wholesaler bills in Stock purchase.',nobodyOwes:'Nobody owes you money. 🎉',unpaidBills:'unpaid bills',partPaid:'part-paid',
+ todaySales:"Today's sales",todayProfit:"Today's gross profit",toApprove:'Bills to approve',lowOut:'Low / out of stock',review:'Review →',refill:'Refill soon',allStocked:'All products are stocked.',addToPurchase:'Add to purchase',topSales:'Top sales in December',left:'left',
+ aiSub:'Say or type what happened. Credit bills made here wait for your approval in Customer credit.',aiTry:'Try: “I sold 2 kg onion” · “Ravi took 2 sugar, he will pay later” · “Which items are low?”',aiPh:'Type in English, हिन्दी or தமிழ்',send:'Send',voiceLang:'Voice language',working:'Working...',
+ creditSub:'Customer pays later — the bill goes to Customer credit for approval.',cashSub:'Customer pays now — stock goes down when you complete the sale.',
+ findProducts:'Find products',searchPh:'Type a name, like sugar or sakkarai',noProduct:'No product found.',startTyping:'Start typing to search.',inStock:'in stock',add:'Add',billH:'Bill',emptyBill:'Search a product and press Add.',notEnough:'Not enough stock.',onlyLeft:'Only {n} left.',
+ custName:'Customer name',makeCredit:'Make credit bill',completeSale:'Complete sale',saving:'Saving...',
+ custSub:'Part-payments, WhatsApp reminders and approvals in one place.',custWhoOwe:'Customers who owe',waiting:'Waiting for approval',received:'Received this month',whoOwes:'Who owes',approveTab:'Approve',allCust:'All customers',
+ editNo:'Edit no.',addMobile:'+ Mobile',history:'History',approve:'Approve',alreadyPart:'already part-paid',lastPaid:'last paid',everyonePaid:'Everyone has paid. 🎉',
+ noDrafts:'No bills waiting. Bills from the assistant and credit sales appear here first, so a wrong voice entry never becomes a real debt.',bills:'bills',paidBack:'paid back',advance:'advance',clear:'Clear',noCust:'No customers yet.',
+ buySub:'Bulk goods from a wholesaler: adds stock in n8n and remembers what you owe them.',supBill:'Supplier bill',supplier:'Supplier',billNo:'Bill no.',billDate:'Bill date',payBy:'Pay by',
+ sayItems:'Say or type the items',orSearch:'Or search a product',searchName:'Search name or Tamil name',itemsOnBill:'Items on this bill',sayFirst:'Say the items, or search and add them.',
+ billTotal:'Bill total',paidNow:'Paid to supplier now (leave empty if on credit)',saveBill:'Save bill & add stock',oweSup:'What you owe suppliers',nothingDue:'Nothing due. 🎉',paidSupBills:'Paid supplier bills',
+ payBtn:'Pay',details:'Details',item:'Item',qty:'Qty',rate:'Rate',amount:'Amount',heard:'heard',aboveCost:'above your cost price',rateGuess:'Rate not said — using your cost price',notMatched:'Not matched',
+ products:'products',addProduct:'+ Add product',exportCsv:'Export CSV',searchInv:'Search name or ID',allCats:'All categories',sortName:'Sort: name',sortStock:'Sort: low stock first',sortPrice:'Sort: price',restock:'Restock',
+ st_out:'Out of stock',st_low:'Low stock',st_ok:'In stock',
+ shop:'Shop',editShop:'Edit details',changePin:'Change PIN',lookLang:'Look & language',lightDark:'Light / dark',auto:'Auto',light:'Light',dark:'Dark',backup:'Backup',
+ backupNote:'Products, sales, credit bills and expenses are saved in n8n. Shop profile, customer phone numbers, part-payments ({p}) and supplier bills ({b}) are saved only in this browser — download a backup regularly.',
+ download:'⬇ Download backup',restore:'⬆ Restore',connection:'n8n connection',connected:'Connected',notConnected:'Not connected',checkAgain:'Check again',tryAgain:'Try again',notConn:'Not connected to n8n.',
+ netSub:'Net profit = gross profit − expenses.',addExpense:'+ Add expense',from:'From',to:'To',checkText:'Check the text before you save or send.'},
+hi:{dash:'आज का हिसाब',ai:'सहायक',bill:'नई बिक्री',cust:'ग्राहक उधार',buy:'माल ख़रीद',inv:'सामान',ana:'रिपोर्ट',exp:'शुद्ध मुनाफ़ा',set:'सेटिंग्स',
+ collect:'ग्राहकों से लेना है',owe:'सप्लायर को देना है',week:'7 दिन में सप्लायर को देना',gap:'वसूली के बाद इस हफ़्ते',chase:'पहले इनसे वसूली करें',remind:'याद दिलाएँ',pay:'भुगतान दर्ज करें',lock:'लॉक',
+ creditSale:'उधार बिक्री',cashSale:'नकद बिक्री',stockBuy:'माल ख़रीद',checkMoney:'आज का हिसाब',whatNow:'आप अभी क्या कर रहे हैं?',
+ language:'भाषा',hello:'नमस्ते',enterPin:'दुकान खोलने के लिए अपना PIN डालें।',forgot:'PIN भूल गए?',wait:'बहुत बार ग़लत PIN। {s} सेकंड रुकें।',wrongPin:'ग़लत PIN।',
+ setupStep:'चरण 1 / 1',setupTitle:'अपनी',setupWord:'दुकान जोड़ें',setupSub:'एक मिनट से कम लगेगा। आपका PIN इस डिवाइस पर BizPilot AI को लॉक करता है।',
+ shopName:'दुकान का नाम',keeper:'दुकानदार',mobile:'मोबाइल',area:'इलाका / शहर',shopType:'दुकान का प्रकार',pin4:'4 अंकों का PIN',pinAgain:'PIN दोबारा',openShop:'मेरी दुकान खोलें →',
+ gm:'सुप्रभात',ga:'नमस्कार',ge:'शुभ संध्या',
+ creditDesc:'ग्राहक अभी सामान ले, बाद में पैसे दे। उधार बिल बनाएँ।',buyDesc:'थोक व्यापारी से माल। स्टॉक बढ़ता है और आपका बकाया दर्ज होता है।',
+ cashDesc:'ग्राहक अभी भुगतान करे। स्टॉक घटता है, बिक्री सेव होती है।',moneyDesc:'किससे लेना है, सप्लायर को कितना देना है, और पहले किससे वसूली करें।',
+ start:'शुरू करें →',open:'खोलें →',talkAi:'या सीधे सहायक से बात करें →',customers:'ग्राहक',dueWeek:'इस हफ़्ते देना',
+ cashflow:'नकदी की जाँच',enough:'इस हफ़्ते के भुगतान के लिए काफ़ी',short:'कमी — और वसूलें या भुगतान टालें',noDue:'इस हफ़्ते सप्लायर को कोई भुगतान नहीं देना।',
+ coverMsg:'इस हफ़्ते सप्लायर का भुगतान करने के लिए {names} से {a} वसूलें।',shortMsg:'सभी ग्राहक पैसे दे दें तब भी इस हफ़्ते {x} कम पड़ेंगे। सप्लायर से और समय माँगें।',
+ supDues:'सप्लायर बकाया',noSupDues:'कोई सप्लायर बकाया नहीं। थोक बिल “माल ख़रीद” में दर्ज करें।',nobodyOwes:'किसी पर आपका पैसा बाकी नहीं। 🎉',unpaidBills:'बकाया बिल',partPaid:'आंशिक भुगतान',
+ todaySales:'आज की बिक्री',todayProfit:'आज का सकल मुनाफ़ा',toApprove:'मंज़ूरी के लिए बिल',lowOut:'कम / ख़त्म स्टॉक',review:'देखें →',refill:'जल्द भरें',allStocked:'सारा सामान स्टॉक में है।',addToPurchase:'ख़रीद में जोड़ें',topSales:'दिसंबर की सबसे ज़्यादा बिक्री',left:'बचे',
+ aiSub:'जो हुआ बोलें या लिखें। यहाँ बने उधार बिल “ग्राहक उधार” में आपकी मंज़ूरी का इंतज़ार करेंगे।',aiTry:'जैसे: “मैंने 2 किलो प्याज़ बेचा” · “रवि ने 2 चीनी ली, बाद में देगा” · “कौन सा सामान कम है?”',aiPh:'English, हिन्दी या தமிழ் में लिखें',send:'भेजें',voiceLang:'आवाज़ की भाषा',working:'काम चल रहा है...',
+ creditSub:'ग्राहक बाद में देगा — बिल मंज़ूरी के लिए “ग्राहक उधार” में जाएगा।',cashSub:'ग्राहक अभी दे रहा है — बिक्री पूरी होने पर स्टॉक घटेगा।',
+ findProducts:'सामान खोजें',searchPh:'नाम लिखें, जैसे चीनी या sugar',noProduct:'कोई सामान नहीं मिला।',startTyping:'खोजने के लिए लिखना शुरू करें।',inStock:'स्टॉक में',add:'जोड़ें',billH:'बिल',emptyBill:'सामान खोजें और “जोड़ें” दबाएँ।',notEnough:'स्टॉक कम है।',onlyLeft:'सिर्फ़ {n} बचे।',
+ custName:'ग्राहक का नाम',makeCredit:'उधार बिल बनाएँ',completeSale:'बिक्री पूरी करें',saving:'सेव हो रहा है...',
+ custSub:'आंशिक भुगतान, WhatsApp रिमाइंडर और मंज़ूरी — एक जगह।',custWhoOwe:'देनदार ग्राहक',waiting:'मंज़ूरी बाकी',received:'इस महीने मिला',whoOwes:'किसे देना है',approveTab:'मंज़ूरी',allCust:'सभी ग्राहक',
+ editNo:'नंबर बदलें',addMobile:'+ मोबाइल',history:'इतिहास',approve:'मंज़ूर करें',alreadyPart:'पहले ही आंशिक दिया',lastPaid:'आख़िरी भुगतान',everyonePaid:'सबने भुगतान कर दिया। 🎉',
+ noDrafts:'कोई बिल बाकी नहीं। सहायक और उधार बिक्री के बिल पहले यहाँ आते हैं, ताकि ग़लत सुनी गई बात असली उधार न बने।',bills:'बिल',paidBack:'वापस दिया',advance:'अग्रिम',clear:'साफ़',noCust:'अभी कोई ग्राहक नहीं।',
+ buySub:'थोक माल: n8n में स्टॉक जोड़ता है और आपका बकाया याद रखता है।',supBill:'सप्लायर बिल',supplier:'सप्लायर',billNo:'बिल नं.',billDate:'बिल तारीख़',payBy:'भुगतान तिथि',
+ sayItems:'सामान बोलें या लिखें',orSearch:'या सामान खोजें',searchName:'नाम खोजें',itemsOnBill:'इस बिल का सामान',sayFirst:'सामान बोलें, या खोजकर जोड़ें।',
+ billTotal:'बिल कुल',paidNow:'अभी सप्लायर को दिया (उधार हो तो खाली छोड़ें)',saveBill:'बिल सेव करें व स्टॉक जोड़ें',oweSup:'सप्लायर का बकाया',nothingDue:'कुछ बाकी नहीं। 🎉',paidSupBills:'चुकाए गए सप्लायर बिल',
+ payBtn:'भुगतान',details:'विवरण',item:'सामान',qty:'मात्रा',rate:'दर',amount:'रक़म',heard:'सुना',aboveCost:'आपकी लागत से ज़्यादा',rateGuess:'दर नहीं बोली — आपकी लागत दर ली गई',notMatched:'मेल नहीं मिला',
+ products:'सामान',addProduct:'+ सामान जोड़ें',exportCsv:'CSV निकालें',searchInv:'नाम या ID खोजें',allCats:'सभी श्रेणियाँ',sortName:'क्रम: नाम',sortStock:'क्रम: कम स्टॉक पहले',sortPrice:'क्रम: क़ीमत',restock:'स्टॉक भरें',
+ st_out:'स्टॉक ख़त्म',st_low:'कम स्टॉक',st_ok:'स्टॉक में',
+ shop:'दुकान',editShop:'विवरण बदलें',changePin:'PIN बदलें',lookLang:'रूप और भाषा',lightDark:'लाइट / डार्क',auto:'ऑटो',light:'लाइट',dark:'डार्क',backup:'बैकअप',
+ backupNote:'सामान, बिक्री, उधार बिल और ख़र्च n8n में सेव हैं। दुकान की जानकारी, ग्राहकों के नंबर, आंशिक भुगतान ({p}) और सप्लायर बिल ({b}) सिर्फ़ इसी ब्राउज़र में हैं — नियमित बैकअप लें।',
+ download:'⬇ बैकअप डाउनलोड',restore:'⬆ वापस लाएँ',connection:'n8n कनेक्शन',connected:'जुड़ा है',notConnected:'जुड़ा नहीं',checkAgain:'फिर जाँचें',tryAgain:'फिर कोशिश करें',notConn:'n8n से जुड़ा नहीं।',
+ netSub:'शुद्ध मुनाफ़ा = सकल मुनाफ़ा − ख़र्च।',addExpense:'+ ख़र्च जोड़ें',from:'से',to:'तक',checkText:'सेव या भेजने से पहले लिखा हुआ जाँच लें।'},
+ta:{dash:'இன்றைய பணம்',ai:'உதவியாளர்',bill:'புதிய விற்பனை',cust:'வாடிக்கையாளர் கடன்',buy:'சரக்கு கொள்முதல்',inv:'பொருட்கள்',ana:'அறிக்கைகள்',exp:'நிகர லாபம்',set:'அமைப்புகள்',
+ collect:'வசூலிக்க வேண்டியது',owe:'செலுத்த வேண்டியது',week:'7 நாளில் செலுத்த வேண்டியது',gap:'வசூலித்த பின் இந்த வாரம்',chase:'முதலில் இவர்களிடம் வசூலிக்கவும்',remind:'நினைவூட்டு',pay:'பணம் வரவு',lock:'பூட்டு',
+ creditSale:'கடன் விற்பனை',cashSale:'ரொக்க விற்பனை',stockBuy:'சரக்கு கொள்முதல்',checkMoney:'இன்றைய பணம்',whatNow:'இப்போது என்ன செய்கிறீர்கள்?',
+ language:'மொழி',hello:'வணக்கம்',enterPin:'கடையைத் திறக்க உங்கள் PIN-ஐ உள்ளிடவும்.',forgot:'PIN மறந்துவிட்டதா?',wait:'பல முறை தவறு. {s} விநாடி காத்திருக்கவும்.',wrongPin:'தவறான PIN.',
+ setupStep:'படி 1 / 1',setupTitle:'உங்கள்',setupWord:'கடையை அமைக்கவும்',setupSub:'ஒரு நிமிடத்திற்குள் முடியும். உங்கள் PIN இந்த சாதனத்தில் BizPilot AI-ஐப் பூட்டும்.',
+ shopName:'கடையின் பெயர்',keeper:'கடைக்காரர்',mobile:'மொபைல்',area:'பகுதி / ஊர்',shopType:'கடை வகை',pin4:'4 இலக்க PIN',pinAgain:'PIN மீண்டும்',openShop:'என் கடையைத் திற →',
+ gm:'காலை வணக்கம்',ga:'மதிய வணக்கம்',ge:'மாலை வணக்கம்',
+ creditDesc:'வாடிக்கையாளர் இப்போது பொருள் வாங்கி பின்னர் பணம் தருவார். கடன் பில் போடுங்கள்.',buyDesc:'மொத்த வியாபாரியிடமிருந்து சரக்கு. இருப்பு கூடும், நீங்கள் தர வேண்டியது பதிவாகும்.',
+ cashDesc:'வாடிக்கையாளர் இப்போதே பணம் தருவார். இருப்பு குறையும், விற்பனை சேமிக்கப்படும்.',moneyDesc:'யார் உங்களுக்குத் தர வேண்டும், நீங்கள் யாருக்குத் தர வேண்டும், முதலில் யாரிடம் வசூலிப்பது.',
+ start:'தொடங்கு →',open:'திற →',talkAi:'அல்லது உதவியாளரிடம் பேசுங்கள் →',customers:'வாடிக்கையாளர்கள்',dueWeek:'இந்த வாரம் செலுத்த',
+ cashflow:'பணப்புழக்க சோதனை',enough:'இந்த வாரம் செலுத்தப் போதும்',short:'குறைவு — மேலும் வசூலிக்கவும் அல்லது தள்ளிப்போடவும்',noDue:'இந்த வாரம் சப்ளையருக்குச் செலுத்த வேண்டியது இல்லை.',
+ coverMsg:'இந்த வார சப்ளையர் கட்டணத்தைச் செலுத்த {names} இடமிருந்து {a} வசூலியுங்கள்.',shortMsg:'எல்லா வாடிக்கையாளரும் பணம் தந்தாலும் இந்த வாரம் {x} குறையும். சப்ளையரிடம் கூடுதல் அவகாசம் கேளுங்கள்.',
+ supDues:'சப்ளையர் நிலுவை',noSupDues:'சப்ளையர் நிலுவை இல்லை. மொத்த பில்களை “சரக்கு கொள்முதல்”-இல் பதிவு செய்யுங்கள்.',nobodyOwes:'யாரும் உங்களுக்குப் பணம் தர வேண்டியதில்லை. 🎉',unpaidBills:'நிலுவை பில்கள்',partPaid:'பகுதி செலுத்தியது',
+ todaySales:'இன்றைய விற்பனை',todayProfit:'இன்றைய மொத்த லாபம்',toApprove:'ஒப்புதலுக்கான பில்கள்',lowOut:'குறைந்த / தீர்ந்த இருப்பு',review:'பார் →',refill:'விரைவில் நிரப்பவும்',allStocked:'எல்லா பொருட்களும் இருப்பில் உள்ளன.',addToPurchase:'கொள்முதலில் சேர்',topSales:'டிசம்பர் அதிக விற்பனை',left:'மீதம்',
+ aiSub:'நடந்ததைச் சொல்லுங்கள் அல்லது டைப் செய்யுங்கள். இங்கு போடும் கடன் பில்கள் “வாடிக்கையாளர் கடன்”-இல் உங்கள் ஒப்புதலுக்காக காத்திருக்கும்.',aiTry:'உதாரணம்: “2 கிலோ வெங்காயம் விற்றேன்” · “ரவி 2 சர்க்கரை வாங்கினார், பின்னர் தருவார்” · “எந்த பொருட்கள் குறைவு?”',aiPh:'English, हिन्दी அல்லது தமிழில் டைப் செய்யுங்கள்',send:'அனுப்பு',voiceLang:'குரல் மொழி',working:'வேலை நடக்கிறது...',
+ creditSub:'வாடிக்கையாளர் பின்னர் தருவார் — பில் ஒப்புதலுக்காக “வாடிக்கையாளர் கடன்”-க்குச் செல்லும்.',cashSub:'வாடிக்கையாளர் இப்போதே தருகிறார் — விற்பனை முடிந்ததும் இருப்பு குறையும்.',
+ findProducts:'பொருட்களைத் தேடு',searchPh:'பெயரை டைப் செய்யுங்கள், உ.தா. சர்க்கரை',noProduct:'பொருள் கிடைக்கவில்லை.',startTyping:'தேட டைப் செய்யத் தொடங்குங்கள்.',inStock:'இருப்பில்',add:'சேர்',billH:'பில்',emptyBill:'பொருளைத் தேடி “சேர்” அழுத்துங்கள்.',notEnough:'இருப்பு போதவில்லை.',onlyLeft:'{n} மட்டுமே மீதம்.',
+ custName:'வாடிக்கையாளர் பெயர்',makeCredit:'கடன் பில் போடு',completeSale:'விற்பனையை முடி',saving:'சேமிக்கிறது...',
+ custSub:'பகுதி பணம், WhatsApp நினைவூட்டல், ஒப்புதல் — ஒரே இடத்தில்.',custWhoOwe:'கடன் உள்ள வாடிக்கையாளர்',waiting:'ஒப்புதலுக்காக காத்திருக்கிறது',received:'இந்த மாதம் வரவு',whoOwes:'யார் தர வேண்டும்',approveTab:'ஒப்புதல்',allCust:'அனைத்து வாடிக்கையாளர்',
+ editNo:'எண் மாற்று',addMobile:'+ மொபைல்',history:'வரலாறு',approve:'ஒப்புதல் தா',alreadyPart:'ஏற்கனவே பகுதி செலுத்தியது',lastPaid:'கடைசியாகச் செலுத்தியது',everyonePaid:'எல்லோரும் செலுத்திவிட்டனர். 🎉',
+ noDrafts:'காத்திருக்கும் பில் இல்லை. உதவியாளர் மற்றும் கடன் விற்பனை பில்கள் முதலில் இங்கே வரும் — தவறாகக் கேட்ட குரல் உண்மையான கடனாகாது.',bills:'பில்கள்',paidBack:'திருப்பிச் செலுத்தியது',advance:'முன்பணம்',clear:'தீர்ந்தது',noCust:'இன்னும் வாடிக்கையாளர் இல்லை.',
+ buySub:'மொத்த சரக்கு: n8n-இல் இருப்பைச் சேர்த்து, நீங்கள் தர வேண்டியதை நினைவில் வைக்கும்.',supBill:'சப்ளையர் பில்',supplier:'சப்ளையர்',billNo:'பில் எண்',billDate:'பில் தேதி',payBy:'செலுத்தும் தேதி',
+ sayItems:'பொருட்களைச் சொல்லுங்கள் அல்லது டைப் செய்யுங்கள்',orSearch:'அல்லது பொருளைத் தேடு',searchName:'பெயர் அல்லது தமிழ்ப் பெயர் தேடு',itemsOnBill:'இந்த பில்லில் உள்ள பொருட்கள்',sayFirst:'பொருட்களைச் சொல்லுங்கள், அல்லது தேடிச் சேருங்கள்.',
+ billTotal:'பில் மொத்தம்',paidNow:'இப்போது சப்ளையருக்குக் கொடுத்தது (கடன் என்றால் காலியாக விடவும்)',saveBill:'பில்லைச் சேமித்து இருப்பில் சேர்',oweSup:'சப்ளையருக்குத் தர வேண்டியது',nothingDue:'நிலுவை இல்லை. 🎉',paidSupBills:'செலுத்திய சப்ளையர் பில்கள்',
+ payBtn:'செலுத்து',details:'விவரம்',item:'பொருள்',qty:'அளவு',rate:'விலை',amount:'தொகை',heard:'கேட்டது',aboveCost:'உங்கள் அடக்க விலையை விட அதிகம்',rateGuess:'விலை சொல்லவில்லை — உங்கள் அடக்க விலை எடுக்கப்பட்டது',notMatched:'பொருந்தவில்லை',
+ products:'பொருட்கள்',addProduct:'+ பொருள் சேர்',exportCsv:'CSV எடு',searchInv:'பெயர் அல்லது ID தேடு',allCats:'அனைத்து வகைகள்',sortName:'வரிசை: பெயர்',sortStock:'வரிசை: குறைந்த இருப்பு முதலில்',sortPrice:'வரிசை: விலை',restock:'இருப்பு நிரப்பு',
+ st_out:'இருப்பு இல்லை',st_low:'குறைந்த இருப்பு',st_ok:'இருப்பில் உள்ளது',
+ shop:'கடை',editShop:'விவரம் மாற்று',changePin:'PIN மாற்று',lookLang:'தோற்றம் & மொழி',lightDark:'ஒளி / இருள்',auto:'தானியங்கி',light:'ஒளி',dark:'இருள்',backup:'காப்புப் பிரதி',
+ backupNote:'பொருட்கள், விற்பனை, கடன் பில்கள், செலவுகள் n8n-இல் சேமிக்கப்படுகின்றன. கடை விவரம், வாடிக்கையாளர் எண்கள், பகுதி பணம் ({p}), சப்ளையர் பில்கள் ({b}) இந்த உலாவியில் மட்டுமே — அடிக்கடி காப்புப் பிரதி எடுக்கவும்.',
+ download:'⬇ காப்புப் பிரதி பதிவிறக்கு',restore:'⬆ மீட்டெடு',connection:'n8n இணைப்பு',connected:'இணைந்துள்ளது',notConnected:'இணைக்கப்படவில்லை',checkAgain:'மீண்டும் சோதி',tryAgain:'மீண்டும் முயல்க',notConn:'n8n-உடன் இணைக்கப்படவில்லை.',
+ netSub:'நிகர லாபம் = மொத்த லாபம் − செலவுகள்.',addExpense:'+ செலவு சேர்',from:'முதல்',to:'வரை',checkText:'சேமிக்கும் முன் அல்லது அனுப்பும் முன் சரிபார்க்கவும்.'}};
+Object.assign(T.en,{tagPaid:'Paid',tagLate:'{n} days late',tagToday:'Due today',tagIn:'Due in {n} days',tagOn:'Due {d}'});
+Object.assign(T.hi,{tagPaid:'चुकाया',tagLate:'{n} दिन देर',tagToday:'आज देना है',tagIn:'{n} दिन में देना',tagOn:'{d} तक देना'});
+Object.assign(T.ta,{tagPaid:'செலுத்தியது',tagLate:'{n} நாள் தாமதம்',tagToday:'இன்று செலுத்த வேண்டும்',tagIn:'{n} நாளில் செலுத்த',tagOn:'{d} வரை'});
+const t=(k,o)=>{let s=(T[D.lang]||T.en)[k]??T.en[k]??k;if(o)s=s.replace(/\{(\w+)\}/g,(m,x)=>o[x]??m);return s};
+const loc=()=>LOC[D.lang]||'en-IN';
+const langPicker=()=>`<div class="langs" role="group" aria-label="Language">${LANGS.map(([k,l])=>`<button class="${D.lang===k?'on':''}" lang="${k}" onclick="setUILang('${k}')">${l}</button>`).join('')}</div>`;
+function setUILang(l){const keep={};document.querySelectorAll('#auth input,#auth select').forEach(i=>{if(i.id)keep[i.id]=i.value});
+ D.lang=l;S.vlang='';save();document.documentElement.lang=l;
+ if($('app').style.display==='none'){renderAuth();for(const id in keep){const el=$(id);if(el)el.value=keep[id]}}else render()}
+document.documentElement.lang=D.lang||'en';
+
+function note(x){const d=document.createElement('div');d.textContent=x;$('toast').append(d);setTimeout(()=>d.remove(),4500)}
+function modal(title,fields,ok,label,extra=''){$('mb').innerHTML=`<h2>${title}</h2>${extra}`+fields.map(x=>`<label class="l" for="f_${x.k}">${x.l}</label>`+(x.sel?`<select id="f_${x.k}">${x.sel.map(o=>`<option ${o==x.v?'selected':''}>${E(o)}</option>`).join('')}</select>`:`<input id="f_${x.k}" type="${x.t||'text'}" ${x.t==='number'?'step="any" min="0"':''} ${x.ph?`placeholder="${E(x.ph)}"`:''} value="${E(x.v??'')}">`)).join('')+(label?`<div class="row" style="margin-top:18px"><button class="btn" id="mok">${label}</button><button class="btn g" onclick="closeM()">Cancel</button></div>`:`<div class="row" style="margin-top:18px"><button class="btn g" onclick="closeM()">Close</button></div>`);
+ $('modal').style.display='flex';const f=$('mb').querySelector('input');f&&f.focus();if(label)$('mok').onclick=()=>{const v={};fields.forEach(x=>v[x.k]=$('f_'+x.k).value.trim());if(ok(v)!==false)closeM()}}
+const closeM=()=>$('modal').style.display='none';
+
+/* ---------- PIN (stored as a salted SHA-256 hash, on this device only) ---------- */
+async function hash(pin,salt){const s=salt+':'+pin;if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return 'x'+h.toString(16)}
+const initials=n=>(String(n||'S').split(/[\s.]+/).filter(Boolean).slice(-2).map(w=>w[0]).join('')||'S').toUpperCase();
+
+/* ---------- talk to n8n ---------- */
+async function load(){
+ try{if(!linkOK)throw Error('The n8n Chat URL at the top of this file is not correct.');
+  const r=await fetch(BASE+'shop-api');if(!r.ok)throw Error('n8n returned '+r.status+'. Is the Shop API workflow published?');
+  let d=await r.json();if(Array.isArray(d))d=d[0];if(!d||!Array.isArray(d.products))throw Error('n8n did not send any products.');
+  S.products=d.products;S.bills=(d.invoices||[]).slice().reverse();S.sales=(d.sales||[]).slice().reverse();S.live=true;S.err='';
+  try{const x=await fetch(BASE+'shop-expenses');if(!x.ok)throw 0;let y=await x.json();if(Array.isArray(y))y=y[0];S.exp=(y.expenses||[]).slice().sort((a,b)=>String(b.expense_date).localeCompare(a.expense_date));S.expErr=''}catch(e){S.expErr='Expenses are not connected. Publish the Shop Extra workflow in n8n.'}}
+ catch(e){S.live=false;S.err=e.message==='Failed to fetch'?'Could not reach n8n. Check the internet and that the Shop API workflow is published.':e.message}
+ render()}
+async function post(path,body){const r=await fetch(BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error('n8n returned '+r.status);return r.json()}
+async function work(fn){if(S.busy)return;S.busy=true;render();try{await fn()}catch(e){note('Problem: '+e.message+'. Check the numbers before you try again.')}S.busy=false;await load()}
+
+/* ---------- derived numbers ---------- */
+const by=s=>S.bills.filter(b=>b.status===s);
+const prod=id=>S.products.find(p=>p.product_id===id);
+const st=p=>+p.stock<=0?'out':+p.stock<=+p.min_stock?'low':'ok';
+const stL={out:'Out of stock',low:'Low stock',ok:'In stock'};
+const todaySales=()=>S.sales.filter(s=>s.createdAt&&day(s.createdAt)===TODAY());
+const share=(e,from,to)=>{const s=String(e.expense_date).slice(0,10),n=String(e.end_date||s).slice(0,10),a=s>from?s:from,b=n<to?n:to;return a>b?0:(+e.amount||0)*days(a,b)/days(s,n)};
+function custs(){const m={};for(const b of S.bills){const k=key(b.customer_name);if(!k)continue;const c=m[k]||(m[k]={k,name:String(b.customer_name).trim(),unpaid:[],paid:[],draft:[]});(b.status==='Unpaid'?c.unpaid:b.status==='Paid'?c.paid:c.draft).push(b)}
+ for(const k in D.credit)if(!m[k]&&+D.credit[k]>0){const p=D.payments.filter(x=>x.k===k).slice(-1)[0];m[k]={k,name:p?p.name:k,unpaid:[],paid:[],draft:[]}}
+ return Object.values(m).map(c=>{const owed=tot(c.unpaid,'total_amount'),cr=+(D.credit[c.k]||0);const pays=D.payments.filter(p=>p.k===c.k);
+  return{...c,owed,credit:cr,bal:r2(Math.max(0,owed-cr)),adv:r2(Math.max(0,cr-owed)),phone:D.phones[c.k]||'',lastPay:(pays.slice(-1)[0]||{}).date||'',paidTotal:tot(pays,'amount')}}).sort((a,b)=>b.bal-a.bal||a.name.localeCompare(b.name))}
+const pPaid=p=>tot(p.payments||[],'amount'),pDue=p=>r2(Math.max(0,(+p.total||0)-pPaid(p)));
+const dueTag=p=>{if(pDue(p)<=0)return`<span class="tag okk">${t('tagPaid')}</span>`;const n=days(TODAY(),p.due)-1;return n<0?`<span class="tag late">${t('tagLate',{n:-n})}</span>`:n===0?`<span class="tag late">${t('tagToday')}</span>`:n<=7?`<span class="tag soon">${t('tagIn',{n})}</span>`:`<span class="tag">${t('tagOn',{d:E(p.due)})}</span>`};
+function money(){const cl=custs(),collect=tot(cl,'bal'),open=D.purchases.filter(p=>pDue(p)>0),owe=tot(open.map(p=>({v:pDue(p)})),'v'),wk=open.filter(p=>p.due<=addDays(TODAY(),7)),week=tot(wk.map(p=>({v:pDue(p)})),'v');
+ const debtors=cl.filter(c=>c.bal>0);let need=week,pick=[];for(const c of debtors){if(need<=0)break;pick.push(c);need-=c.bal}
+ return{cl,collect,owe,week,wk,debtors,pick,covered:collect>=week}}
+
+/* ---------- entrance: the story panel stays in English; the right side follows the chosen language ---------- */
+const BRAND=`<div class="brand"><i>₹</i><span>BizPilot</span><span class="ai">AI</span></div>`;
+const leafPanel=()=>`<section class="leaf" lang="en">${BRAND}
+ <p class="kicker">The AI shop assistant for Indian kirana stores</p>
+ <h1>Every rupee of your shop, <em class="gt">finally</em> in one place.</h1>
+ <p class="lead">Credit you give customers, dues you owe wholesalers and stock on your shelves — just say it in English, Hindi or Tamil, and BizPilot AI keeps the books.</p>
+ <div class="khata"><div class="t">Old notebook → BizPilot AI</div>
+  <div class="entry"><span class="d">Ramesh — 2 kg rice</span><b>₹82</b><span class="pill">SAVED</span></div>
+  <div class="entry"><span class="d">Murugan Traders bill</span><b>₹4,860</b><span class="pill">DUE FRI</span></div>
+  <div class="entry"><span class="d">Selvi paid back</span><b>₹200</b><span class="pill">PART PAID</span></div></div>
+ <div class="chips"><span>💰 Today's money</span><span>🚚 Supplier dues</span><span>📲 WhatsApp reminders</span><span>🎙 English · Hindi · Tamil voice</span></div></section>`;
+let authShown='';
+/* Draw the story panel once per screen; key presses and language changes only redraw the right-hand side. */
+function gate(view,html){const a=$('auth');if(authShown!==view||!a.querySelector('.gate')){a.innerHTML=`<div class="split">${leafPanel()}<section class="gate"></section></div>`;authShown=view}a.querySelector('.gate').innerHTML=html}
+const first=n=>E(String(n||'').split(' ').slice(-1)[0]);
+function renderAuth(){const a=$('auth');
+ if(S.view==='setup'){gate('setup',`<div class="box">${langPicker()}
+  <p class="mut" style="margin:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase">${t('setupStep')}</p><div class="hello">${t('setupTitle')} <em class="gt">${t('setupWord')}</em></div>
+  <p class="mut">${t('setupSub')}</p>
+  <label class="l" for="s_shop">${t('shopName')}</label><input id="s_shop" placeholder="e.g. Sri Balaji Provision Store">
+  <div class="two" style="gap:10px"><div><label class="l" for="s_owner">${t('keeper')}</label><input id="s_owner"></div><div><label class="l" for="s_phone">${t('mobile')}</label><input id="s_phone" inputmode="numeric" maxlength="10" placeholder="10 digits"></div></div>
+  <div class="two" style="gap:10px"><div><label class="l" for="s_area">${t('area')}</label><input id="s_area" placeholder="e.g. Gandhipuram, Coimbatore"></div><div><label class="l" for="s_type">${t('shopType')}</label><select id="s_type"><option>Provision & Grocery</option><option>Supermarket</option><option>Wholesale merchant</option><option>Pooja & General</option><option>Other</option></select></div></div>
+  <div class="two" style="gap:10px"><div><label class="l" for="s_pin">${t('pin4')}</label><input id="s_pin" type="password" inputmode="numeric" maxlength="4"></div><div><label class="l" for="s_pin2">${t('pinAgain')}</label><input id="s_pin2" type="password" inputmode="numeric" maxlength="4"></div></div>
+  <button class="btn acc" style="width:100%;margin-top:18px;padding:13px" onclick="doSetup()">${t('openShop')}</button></div>`);return}
+ if(S.view==='lock'){const s=D.shop,wait=S.lockUntil>Date.now();gate('lock',`<div class="box">${langPicker()}
+  <div class="hello">${t('hello')}, <em class="gt">${first(s.owner_name)}</em></div><p class="mut" style="margin:0">${t('enterPin')}</p>
+  <div class="shopc"><div class="av">${E(initials(s.owner_name))}</div><div style="min-width:0"><b>${E(s.shop_name)}</b><div class="mut">${E(s.owner_name)} · ${E(s.shop_type)}</div><div class="mut">${E(s.area||'')}${s.phone?' · 📱 '+E(s.phone.slice(0,2))+'••••••'+E(s.phone.slice(-2)):''}</div></div></div>
+  <div class="dots" id="dots">${[0,1,2,3].map(i=>`<span class="${i<S.pin.length?'f':''}"></span>`).join('')}</div>
+  ${wait?`<p class="bad" style="text-align:center;font-weight:700">${t('wait',{s:Math.ceil((S.lockUntil-Date.now())/1000)})}</p>`:''}
+  <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button ${wait?'disabled':''} onclick="pinKey('${n}')">${n}</button>`).join('')}<button aria-label="Delete" onclick="pinKey('del')">⌫</button><button ${wait?'disabled':''} onclick="pinKey('0')">0</button><button class="go" aria-label="Open" onclick="pinKey('ok')">→</button></div>
+  <p style="text-align:center;margin-top:18px"><button class="linkb" onclick="forgot()">${t('forgot')}</button></p></div>`);return}
+ if(S.view==='mode'){const s=D.shop,h=new Date().getHours(),g=t(h<12?'gm':h<17?'ga':'ge'),m=money();
+  authShown='mode';a.innerHTML=`<div class="chooser"><div class="top">${BRAND.replace('class="brand"','class="brand" style="color:var(--ink)"')}<div class="row" style="margin:0">${langPicker()}<button class="btn g sm" onclick="lockNow()">🔒 ${t('lock')}</button></div></div>
+  <p class="mut" style="margin:0">${new Date().toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${E(s.shop_name)}</p>
+  <h1 style="font-size:40px;font-weight:500">${g}, <em class="gt">${first(s.owner_name)}</em>.</h1>
+  <p style="font-size:18px;margin:6px 0 0">${t('whatNow')}</p>
+  ${S.live?`<p class="mut">${m.debtors.length} ${t('customers')} · ${t('collect')} <b class="bad">${inr(m.collect)}</b> · ${t('owe')} <b>${inr(m.owe)}</b>${m.week?` (<b>${inr(m.week)}</b> ${t('dueWeek')})`:''}</p>`:`<p class="mut">${E(S.err)}</p>`}
+  <div class="tiles">
+   <button class="tile" onclick="enter('credit')"><div class="ic" style="background:var(--accsoft)">🧾</div><h3>${t('creditSale')}</h3><p>${t('creditDesc')}</p><span class="go">${t('start')}</span></button>
+   <button class="tile" onclick="enter('buy')"><div class="ic" style="background:var(--soft)">🚚</div><h3>${t('stockBuy')}</h3><p>${t('buyDesc')}</p><span class="go">${t('start')}</span></button>
+   <button class="tile" onclick="enter('cash')"><div class="ic" style="background:var(--oksoft)">🛒</div><h3>${t('cashSale')}</h3><p>${t('cashDesc')}</p><span class="go">${t('start')}</span></button>
+   <button class="tile hero" onclick="enter('dash')"><div class="ic" style="background:rgba(var(--acc-rgb),.2)">💰</div><h3>${t('checkMoney')}</h3><p>${t('moneyDesc')}</p><span class="go">${t('open')}</span></button>
+  </div><p style="margin-top:22px"><button class="linkb" onclick="enter('ai')">${t('talkAi')}</button></p></div>`}}
+async function doSetup(){const v=k=>$(k).value.trim();const shop_name=v('s_shop'),owner_name=v('s_owner'),phone=v('s_phone').replace(/\D/g,''),pin=v('s_pin');
+ if(!shop_name||!owner_name)return note('Enter the shop name and your name.');if(phone&&phone.length!==10)return note('Mobile number must be 10 digits.');
+ if(!/^\d{4}$/.test(pin))return note('PIN must be 4 digits.');if(pin!==v('s_pin2'))return note('The two PINs are different.');
+ D.shop={shop_name,owner_name,phone,area:v('s_area'),shop_type:v('s_type'),since:TODAY()};D.shop.pinHash=await hash(pin,D.shop.since);save();S.view='mode';renderAuth()}
+async function pinKey(k){if(S.lockUntil>Date.now())return;if(k==='del'){S.pin=S.pin.slice(0,-1);return renderAuth()}
+ if(k!=='ok'&&S.pin.length<4){S.pin+=k;renderAuth()}if(S.pin.length===4||k==='ok'){if(S.pin.length<4)return;const ok=await hash(S.pin,D.shop.since)===D.shop.pinHash;S.pin='';
+  if(ok){S.fails=0;sessionStorage.setItem('bp.open','1');S.view='mode';renderAuth()}else{S.fails++;if(S.fails>=5){S.lockUntil=Date.now()+30000;S.fails=0;const tk=setInterval(()=>{renderAuth();if(S.lockUntil<=Date.now())clearInterval(tk)},1000)}renderAuth();const d=$('dots');d&&d.classList.add('shake');note(t('wrongPin'))}}}
+const forgot=()=>modal('Forgot your PIN?',[],()=>{D.shop=null;save();sessionStorage.removeItem('bp.open');S.view='setup';renderAuth()},'Set up this device again',`<p>Your sales, products and credit bills are safe in n8n. Setting up again clears only what is kept on this device: the shop profile, PIN, customer phone numbers, part-payments and supplier dues.</p><p class="mut">Make a backup first from Settings if you can still open the app on another tab.</p>`);
+function enter(mode){$('auth').style.display='none';$('app').style.display='flex';S.q='';
+ if(mode==='credit'){S.page='bill';S.borrow=true}else if(mode==='cash'){S.page='bill';S.borrow=false}else S.page=mode;render();load()}
+function lockNow(){sessionStorage.removeItem('bp.open');S.view='lock';S.pin='';$('app').style.display='none';$('auth').style.display='block';renderAuth()}
+document.addEventListener('keydown',e=>{if($('auth').style.display==='none'||S.view!=='lock'||$('modal').style.display==='flex')return;if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('del');else if(e.key==='Enter')pinKey('ok')});
+
+/* ---------- sale & credit bill (n8n) ---------- */
+const addCart=id=>{const l=S.cart.find(x=>x.id===id);l?l.qty++:S.cart.push({id,qty:1});render()};
+const setQty=(id,v)=>{S.cart.find(x=>x.id===id).qty=Math.max(1,Math.floor(+v)||1);render()};
+const rmCart=id=>{S.cart=S.cart.filter(x=>x.id!==id);render()};
+const lines=()=>S.cart.filter(l=>prod(l.id)).map(l=>({qty:l.qty,p:prod(l.id)}));
+const cartTotal=()=>lines().reduce((t,l)=>t+l.qty*l.p.sell_price,0);
+const checkout=()=>work(async()=>{const ls=lines();
+ if(S.borrow){const name=S.bname.trim();if(!name)return note('Enter the customer name.');
+  const r=await post('shop-bill',{customer_name:name,items:ls.map(l=>l.p.product_id+':'+l.qty).join(',')});
+  if(!r.invoice_no)throw Error(r.message||'Bill was not made');
+  S.cart=[];S.bname='';S.borrow=false;S.page='cust';S.cf='draft';return note('Draft bill made for '+r.customer_name+': '+inr(r.total_amount)+'. Approve it in Customer credit.')}
+ let r=await post('shop-sale',{items:ls.map(l=>({product_id:l.p.product_id,quantity:l.qty}))});if(!Array.isArray(r))r=[r];
+ r.filter(x=>x.new_stock!==undefined).forEach(x=>note('Saved: '+x.product_name+'. New stock '+x.new_stock));r.filter(x=>x.new_stock===undefined).forEach(x=>note(x.message||'One item was not saved'));
+ S.cart=[]});
+const setStatus=(no,s)=>work(async()=>{const r=await post('shop-status',{invoice_no:no,new_status:s});note(r.invoice_no?r.customer_name+"'s bill is now "+r.status:(r.message||'Not changed'))});
+
+/* ---------- customer balances: part-payments + reminders ---------- */
+function payCust(i){const c=S.cl[i];if(!c)return;modal(`${t('pay')}: ${E(c.name)}`,[{k:'a',l:`Amount received (balance ${inr(c.bal)})`,t:'number',v:c.bal||''}],v=>{const a=r2(v.a);if(!(a>0))return note('Enter an amount above 0.'),false;
+  work(async()=>{const k=c.k;D.credit[k]=r2((+D.credit[k]||0)+a);D.payments.push({k,name:c.name,amount:a,date:TODAY()});save();
+   const closed=[];for(const b of c.unpaid.slice().reverse()){const amt=+b.total_amount||0;if(D.credit[k]+0.001<amt)break;const r=await post('shop-status',{invoice_no:b.invoice_no,new_status:'Paid'});if(!r.invoice_no)break;D.credit[k]=r2(D.credit[k]-amt);save();closed.push(b.invoice_no)}
+   note(`${inr(a)} received from ${c.name}.`+(closed.length?` ${closed.length} bill${closed.length>1?'s':''} fully paid.`:'')+(D.credit[k]>0?` ${inr(D.credit[k])} kept as part-payment.`:''))})},'Save payment',
+  `<p class="mut">Pay any amount. BizPilot clears the oldest bills first; anything left over is kept as a part-payment against the next bill.</p>`)}
+function phoneCust(i){const c=S.cl[i];modal('Mobile number: '+E(c.name),[{k:'p',l:'10-digit mobile (saved on this device)',t:'tel',v:c.phone}],v=>{const p=v.p.replace(/\D/g,'').slice(-10);if(p&&p.length!==10)return note('Enter 10 digits.'),false;D.phones[c.k]=p;save();render()},'Save')}
+function waText(c){const sh=D.shop?.shop_name||'our shop';return D.lang==='ta'?`வணக்கம் ${c.name}, ${sh} கடையில் உங்கள் நிலுவைத் தொகை ${inr(c.bal)}. வசதிப்படும்போது செலுத்தவும். நன்றி!`:D.lang==='hi'?`नमस्ते ${c.name}, ${sh} पर आपका बकाया ${inr(c.bal)} है। सुविधा अनुसार भुगतान कर दें। धन्यवाद!`:`Vanakkam ${c.name}, your balance at ${sh} is ${inr(c.bal)}. Please pay when convenient. Thank you!`}
+function remind(i){const c=S.cl[i];if(!c)return;window.open((c.phone?`https://wa.me/91${c.phone}`:'https://wa.me/')+'?text='+encodeURIComponent(waText(c)),'_blank','noopener')}
+function custHist(i){const c=S.cl[i],pays=D.payments.filter(p=>p.k===c.k).slice().reverse();modal(E(c.name),[],null,'',`<p class="mut">Balance <b class="bad">${inr(c.bal)}</b>${c.adv?` · advance ${inr(c.adv)}`:''}${c.phone?' · 📱 '+E(c.phone):''}</p>
+ <h3 style="font-size:15px;margin:12px 0 4px">Bills</h3>${[...c.draft,...c.unpaid,...c.paid].map(b=>`<div class="li"><div class="grow"><b>${E(b.invoice_no)}</b> <span class="tag ${b.status==='Paid'?'okk':b.status==='Unpaid'?'late':'draft'}">${E(b.status)}</span><div class="mut">${E(b.items)}</div></div><b>${inr(b.total_amount)}</b></div>`).join('')||'<p class="mut">No bills.</p>'}
+ <h3 style="font-size:15px;margin:12px 0 4px">Payments received</h3>${pays.map(p=>`<div class="li"><div class="grow">${E(p.date)}</div><b class="ok">${inr(p.amount)}</b></div>`).join('')||'<p class="mut">None recorded in BizPilot yet.</p>'}`)}
+
+/* ---------- supplier purchases & dues ---------- */
+const WORDNUM={एक:1,दो:2,तीन:3,चार:4,पांच:5,पाँच:5,छह:6,सात:7,आठ:8,नौ:9,दस:10,बीस:20,पच्चीस:25,तीस:30,चालीस:40,पचास:50,सौ:100,किलो:'kg',one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,fifteen:15,twenty:20,'twenty five':25,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100,ஒன்று:1,ஒரு:1,இரண்டு:2,ரெண்டு:2,மூன்று:3,நான்கு:4,ஐந்து:5,ஆறு:6,ஏழு:7,எட்டு:8,ஒன்பது:9,பத்து:10,இருபது:20,முப்பது:30,நாற்பது:40,ஐம்பது:50,நூறு:100};
+function matchProduct(txt){const q=key(txt).replace(/[^a-z0-9\u0B80-\u0BFF ]/g,' ').split(/\s+/).filter(w=>w.length>1&&!/^(kg|g|gm|l|ml|pkt|pkts|packets?|bags?|nos|pcs|units?|of|the)$/.test(w));if(!q.length)return null;
+ let best=null,bs=0;for(const p of S.products){const doc=key([p.product_name,p.tamil_name,p.brand,p.category].join(' '));let s=0;for(const w of q){if(doc.includes(w))s+=w.length>=4?2:1;else if(w.length>=5&&doc.split(/\W+/).some(d=>d.startsWith(w.slice(0,4))))s+=1}
+  s=s/q.length;if(s>bs){bs=s;best=p}}return bs>=0.9?best:null}
+function parseQuick(text){let s=' '+text.toLowerCase()+' ';for(const [w,n] of Object.entries(WORDNUM).sort((a,b)=>b[0].length-a[0].length))s=s.split(w).join(' '+n+' ');
+ s=s.replace(/₹|rs\.?|rupees?|ரூபாய்/g,' rs ').replace(/(\d),(\d{3})/g,'$1$2');const out=[];
+ for(let c of s.split(/,|;|\n|\band\b|\bnext\b|மற்றும்|और|तथा/)){c=c.trim();if(!/[a-z\u0B80-\u0BFF]{2,}/.test(c))continue;let qty=null,rate=null,m;
+  if((m=c.match(/(\d+(?:\.\d+)?)\s*(?:kg|bags?|packets?|pkts?|nos|pcs|units?|l)?\s*(?:x|into|\*|times)\s*(?:rs\s*)?(\d+(?:\.\d+)?)/))){qty=+m[1];rate=+m[2];c=c.replace(m[0],' ')}
+  if(rate==null&&(m=c.match(/(?:\bat\b|@|\brate\b|\bprice\b|\brs\b)\s*(\d+(?:\.\d+)?)/))){rate=+m[1];c=c.replace(m[0],' ')}
+  if(qty==null&&(m=c.match(/(\d+(?:\.\d+)?)/))){qty=+m[1];c=c.replace(m[0],' ')}
+  if(rate==null&&(m=c.match(/(\d+(?:\.\d+)?)/))){rate=+m[1];c=c.replace(m[0],' ')}
+  const name=c.replace(/\b(kg|kgs|bags?|packets?|pkts?|nos|pcs|units?|each|rs|of|the|bought|from)\b/g,' ').replace(/\s+/g,' ').trim(),p=matchProduct(name);
+  out.push({product_id:p?p.product_id:'',name:p?p.product_name:name,heard:c.trim()||name,qty:qty||1,rate:rate??(p?+p.cost_price:0),guess:rate==null})}
+ return out}
+const pbAdd=id=>{const p=prod(id);if(!p)return;const l=S.pb.lines.find(x=>x.product_id===id);l?l.qty++:S.pb.lines.push({product_id:id,name:p.product_name,qty:1,rate:+p.cost_price});S.bq='';render()};
+const pbSet=(i,k,v)=>{const l=S.pb.lines[i];if(!l)return;l[k]=k==='product_id'?v:Math.max(0,+v||0);if(k==='product_id'){const p=prod(v);l.name=p?p.product_name:l.name;if(p&&!l.rate)l.rate=+p.cost_price}l.guess=false;render()};
+const pbTotal=()=>r2(S.pb.lines.reduce((t,l)=>t+(+l.qty||0)*(+l.rate||0),0));
+function pbQuick(){const add=parseQuick(S.pb.quick);if(!add.length)return note('Could not find items. Try: 25 ponni rice at 48, toor dal 10 x 112');S.pb.lines.push(...add);S.pb.quick='';render();note(add.length+' item'+(add.length>1?'s':'')+' added. Check them before saving.')}
+const savePurchase=()=>work(async()=>{const pb=S.pb,ls=pb.lines.filter(l=>l.qty>0&&l.rate>0);if(!pb.supplier.trim())return note('Enter the supplier name.');if(!ls.length)return note('Add at least one item with quantity and rate.');
+ const paid=r2(pb.paid),total=r2(ls.reduce((t,l)=>t+l.qty*l.rate,0));if(paid>total)return note('Paid now is more than the bill total.');
+ const rec={id:'PB'+Date.now().toString(36).toUpperCase(),supplier:pb.supplier.trim(),bill_no:pb.bill_no.trim(),date:pb.date,due:pb.due||pb.date,items:ls.map(l=>({product_id:l.product_id,name:l.name,qty:l.qty,rate:l.rate})),total,payments:paid>0?[{amount:paid,date:pb.date}]:[],stock:{}};
+ D.purchases.push(rec);save();let ok=0,skip=0;
+ for(const l of ls){if(!l.product_id){skip++;continue}const r=await post('shop-restock',{product_id:l.product_id,quantity:Math.round(l.qty)});if(r.product_id){rec.stock[l.product_id]=true;ok++}save()}
+ S.pb=newPB();note(`Bill from ${rec.supplier} saved: ${inr(total)}. Stock added for ${ok} item${ok==1?'':'s'}.`+(skip?` ${skip} new item${skip>1?'s':''} not in Products — add them there.`:''))});
+function paySup(id){const p=D.purchases.find(x=>x.id===id);if(!p)return;modal('Pay '+E(p.supplier),[{k:'a',l:`Amount paid (due ${inr(pDue(p))})`,t:'number',v:pDue(p)},{k:'d',l:'Date',t:'date',v:TODAY()}],v=>{const a=r2(v.a);if(!(a>0))return note('Enter an amount above 0.'),false;if(a>pDue(p)+0.001)return note('That is more than the amount due.'),false;
+ (p.payments=p.payments||[]).push({amount:a,date:v.d||TODAY()});save();note(`${inr(a)} paid to ${p.supplier}.`+(pDue(p)<=0?' Bill fully paid.':` ${inr(pDue(p))} still due.`));render()},'Save')}
+function supDetail(id){const p=D.purchases.find(x=>x.id===id);modal(E(p.supplier)+(p.bill_no?' · '+E(p.bill_no):''),[],null,'',`<p class="mut">Bill date ${E(p.date)} · ${dueTag(p)}</p>
+ ${p.items.map(l=>`<div class="li"><div class="grow">${E(l.name)} <span class="mut">× ${l.qty} @ ${inr(l.rate)}</span>${l.product_id&&!p.stock?.[l.product_id]?' <span class="tag late">stock not added</span>':''}</div><b>${inr(l.qty*l.rate)}</b></div>`).join('')}
+ <div class="li"><div class="grow"><b>Total</b></div><b>${inr(p.total)}</b></div>${(p.payments||[]).map(x=>`<div class="li"><div class="grow mut">Paid ${E(x.date)}</div><b class="ok">− ${inr(x.amount)}</b></div>`).join('')}<div class="li"><div class="grow"><b>Still due</b></div><b class="bad">${inr(pDue(p))}</b></div>`)}
+function priceWatch(){const rows=[];for(const p of D.purchases)for(const l of p.items){const pr=prod(l.product_id);if(pr&&+pr.cost_price>0&&l.rate>+pr.cost_price*1.05)rows.push({name:l.name,sup:p.supplier,date:p.date,rate:l.rate,cost:+pr.cost_price,pct:Math.round((l.rate/pr.cost_price-1)*100)})}return rows.sort((a,b)=>b.pct-a.pct)}
+
+/* ---------- settings & backup ---------- */
+function dl(name,rows){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click()}
+const exportCsv=()=>{const k=['product_id','product_name','tamil_name','category','pack_size','mrp','sell_price','cost_price','stock','min_stock','nov_sales','nov_profit','dec_sales','dec_profit'];dl('bizpilot_products.csv',[k,...S.products.map(p=>k.map(c=>p[c]))])};
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...D,shop:{...D.shop}},null,1)],{type:'application/json'}));a.download='bizpilot_backup_'+TODAY()+'.json';a.click()}
+function restore(f){const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.shop)throw 0;Object.assign(D,x);save();note('Backup restored.');render()}catch(e){note('That file is not a BizPilot backup.')}};r.readAsText(f)}
+function changePin(){modal('Change PIN',[{k:'o',l:'Current PIN',t:'password'},{k:'n',l:'New 4-digit PIN',t:'password'},{k:'n2',l:'Repeat new PIN',t:'password'}],v=>{(async()=>{if(await hash(v.o,D.shop.since)!==D.shop.pinHash)return note('Current PIN is wrong.');if(!/^\d{4}$/.test(v.n)||v.n!==v.n2)return note('New PIN must be 4 digits and match.');D.shop.pinHash=await hash(v.n,D.shop.since);save();note('PIN changed.')})()},'Change')}
+function editShop(){const s=D.shop;modal('Shop details',[{k:'shop_name',l:'Shop name',v:s.shop_name},{k:'owner_name',l:'Shopkeeper',v:s.owner_name},{k:'phone',l:'Mobile',v:s.phone},{k:'area',l:'Area / town',v:s.area},{k:'shop_type',l:'Shop type',v:s.shop_type,sel:['Provision & Grocery','Supermarket','Wholesale merchant','Pooja & General','Other']}],v=>{if(!v.shop_name||!v.owner_name)return note('Name fields are required.'),false;Object.assign(D.shop,v);save();render()},'Save')}
+
+/* ---------- n8n extras kept from v4 ---------- */
+const restock=id=>{const p=prod(id);modal('New stock: '+E(p.product_name),[{k:'q',l:'How many came?',t:'number'}],v=>{const q=Math.floor(+v.q);if(!(q>0))return note('Enter a number above 0.'),false;work(async()=>{const r=await post('shop-restock',{product_id:id,quantity:q});note(r.product_id?r.product_name+' stock is now '+r.stock:(r.message||'Stock was not added'))})},'Add stock',`<p class="mut">Bought from a supplier? Use <b>Stock purchase</b> instead so the bill and the amount you owe are tracked too.</p>`)};
+const addExp=()=>modal('Add expense',[{k:'n',l:'Expense name'},{k:'a',l:'Amount',t:'number'},{k:'c',l:'Category',sel:['Rent','Electricity','Salary','Transport','Other']},{k:'d',l:'From date',t:'date',v:TODAY()},{k:'d2',l:'To date (for one day, use the same date)',t:'date',v:TODAY()}],v=>{if(!v.n||!(+v.a>0)||!v.d||!v.d2)return note('Enter a name, an amount above 0 and both dates.'),false;if(v.d2<v.d)return note('To date must be after From date.'),false;work(async()=>{const r=await post('shop-expense',{expense_name:v.n,amount:+v.a,category:v.c,expense_date:v.d,end_date:v.d2});note(r.expense_name?'Saved: '+r.expense_name+' '+inr(r.amount):(r.message||'Not saved'))})},'Save');
+const delExp=id=>{const e=S.exp.find(x=>+x.id===id);if(e)modal('Delete '+E(e.expense_name)+' '+inr(e.amount)+'?',[],()=>{work(async()=>{const r=await post('shop-expense-delete',{id});note(r.deleted?'Deleted: '+r.deleted:(r.message||'Not deleted'))})},'Delete')};
+const addProd=()=>modal('Add new product',[{k:'product_name',l:'Product name'},{k:'tamil_name',l:'Tamil name (words people use)'},{k:'brand',l:'Brand'},{k:'category',l:'Category',sel:[...new Set([...S.products.map(p=>p.category),'Other'])].sort()},{k:'pack_size',l:'Pack size, like 1 kg or 1 pc'},{k:'mrp',l:'MRP',t:'number'},{k:'sell_price',l:'Selling price',t:'number'},{k:'cost_price',l:'Cost price',t:'number'},{k:'stock',l:'Stock now',t:'number'},{k:'min_stock',l:'Minimum stock',t:'number'}],v=>{const miss=['product_name','pack_size','mrp','sell_price','cost_price','stock','min_stock'].find(k=>v[k]==='');if(miss)return note('Fill in: '+miss.replace('_',' ')),false;if(+v.sell_price>+v.mrp)return note('Selling price is more than the MRP.'),false;work(async()=>{const r=await post('shop-product',v);note(r.product_id?'Added '+r.product_name+' as '+r.product_id:(r.message||'Not saved'))})},'Add product');
+
+/* ---------- assistant + voice ---------- */
+function reply(tx){try{let d=JSON.parse(tx);if(Array.isArray(d))d=d[0];if(d&&d.type!=='item')return String(d.output||d.text||d.message||JSON.stringify(d))}catch(e){}
+ let o='';for(const l of tx.split('\n')){try{const d=JSON.parse(l);if(d.type==='item')o+=d.content||''}catch(e){}}return o||tx||'The agent sent an empty reply.'}
+async function send(){const txt=S.draft.trim();if(!txt||S.busy)return;S.draft='';S.chat.push({u:1,t:txt});S.busy=true;render();
+ try{if(!linkOK)throw Error('the Chat URL is not correct');const r=await fetch(CHAT_URL.trim(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'sendMessage',sessionId:S.sid,chatInput:txt})});if(!r.ok)throw Error('n8n returned '+r.status);S.chat.push({t:reply(await r.text())})}
+ catch(e){S.chat.push({bad:1,t:'No answer from n8n ('+e.message+'). Check the numbers before you try again.'})}
+ S.busy=false;await load();$('aiq')&&$('aiq').focus()}
+/* mic(target): 'draft' = assistant box, 'quick' = stock purchase quick entry, 'bname' = customer name */
+function mic(target){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return note('Voice works only in Chrome or Edge.');const r=new R();r.lang=S.vlang||loc();r.interimResults=false;S.rec=target;render();
+ r.onresult=e=>{const tx=e.results[0][0].transcript;if(target==='quick')S.pb.quick=(S.pb.quick?S.pb.quick+', ':'')+tx;else if(target==='bname')S.bname=tx;else S.draft=tx;note(t('checkText'))};
+ r.onerror=e=>note('Voice error: '+e.error);r.onend=()=>{S.rec='';render()};r.start()}
+
+/* ---------- pages ---------- */
+const stat=(l,v,c='',sub='')=>`<div class="card stat"><div class="mut">${l}</div><div class="v ${c}">${v}</div>${sub?`<div class="mut">${sub}</div>`:''}</div>`;
+const bars=rows=>{const m=Math.max(...rows.map(r=>r[1]),1);return rows.map(r=>`<div style="margin:9px 0"><div class="mut" style="display:flex;justify-content:space-between;gap:8px"><span>${E(r[0])}</span><span>${inr(r[1])}</span></div><div class="bar" style="width:${r[1]/m*100}%"></div></div>`).join('')};
+const none=x=>`<p class="mut" style="margin:6px 0">${x}</p>`,dis=()=>S.busy||!S.live?'disabled':'';
+const head=(title,sub,btns='')=>`<div class="ph"><div><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div><div class="row" style="margin:0">${btns}</div></div>`;
+const P={
+dash(){const m=money();S.cl=m.cl;const low=S.products.filter(p=>st(p)=='low'),out=S.products.filter(p=>st(p)=='out'),ts=todaySales(),top=[...S.products].sort((a,b)=>b.dec_sales-a.dec_sales).slice(0,5),after=r2(m.collect-m.week);
+ const tw=m.collect+m.week||1,ci=i=>m.cl.indexOf(i);
+ return head(t('dash'),new Date().toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'}),`<button class="btn acc" onclick="go('bill');S.borrow=true;render()">+ ${t('creditSale')}</button><button class="btn g" onclick="go('buy')">+ ${t('stockBuy')}</button>`)+
+ `<div class="card money"><div class="mut" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px">${t('cashflow')}</div>
+ <div class="mgrid"><div><div class="mut">${t('collect')}</div><div class="v y">${inr(m.collect)}</div><div class="mut">${m.debtors.length} ${t('customers')}</div></div>
+ <div><div class="mut">${t('week')}</div><div class="v r">${inr(m.week)}</div><div class="mut">${m.wk.length} ${t('bills')} · ${t('owe')} ${inr(m.owe)}</div></div>
+ <div><div class="mut">${t('gap')}</div><div class="v">${after<0?'− ':''}${inr(Math.abs(after))}</div><div class="mut">${after<0?t('short'):t('enough')}</div></div></div>
+ <div class="split-bar"><i style="width:${m.collect/tw*100}%;background:var(--acc-grad)"></i><i style="width:${m.week/tw*100}%;background:var(--due)"></i></div>
+ <div class="verdict">${m.week<=0?t('noDue'):m.pick.length&&m.covered?t('coverMsg',{a:`<b>${inr(tot(m.pick,'bal'))}</b>`,names:`<b>${m.pick.map(c=>E(c.name)).join(', ')}</b>`}):t('shortMsg',{x:`<b>${inr(m.week-m.collect)}</b>`})}</div></div>
+ <div class="two"><div class="card"><h2>${t('chase')}</h2>${m.debtors.slice(0,5).map(c=>`<div class="li"><div class="av" style="width:38px;height:38px;font-size:13px">${E(initials(c.name))}</div><div class="grow"><b>${E(c.name)}</b><div class="mut">${c.unpaid.length} ${t('unpaidBills')}${c.credit>0?` · ${inr(c.credit)} ${t('partPaid')}`:''}</div></div><b class="bad">${inr(c.bal)}</b><button class="btn wa sm" onclick="remind(${ci(c)})">📲 ${t('remind')}</button><button class="btn g sm" onclick="payCust(${ci(c)})">${t('pay')}</button></div>`).join('')||none(t('nobodyOwes'))}</div>
+ <div class="card"><h2>${t('supDues')}</h2>${D.purchases.filter(p=>pDue(p)>0).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5).map(p=>`<div class="li"><div class="grow"><b>${E(p.supplier)}</b> ${dueTag(p)}<div class="mut">${p.bill_no?t('billNo')+' '+E(p.bill_no)+' · ':''}${E(p.date)}</div></div><b>${inr(pDue(p))}</b><button class="btn g sm" onclick="paySup('${p.id}')">${t('payBtn')}</button></div>`).join('')||none(t('noSupDues'))}</div></div>
+ <div class="grid">${stat(t('todaySales'),inr(tot(ts,'amount')))}${stat(t('todayProfit'),inr(tot(ts,'profit')))}${stat(t('toApprove'),by('Draft').length,'',by('Draft').length?`<a href="#" onclick="go('cust');S.cf='draft';render();return false">${t('review')}</a>`:'')}${stat(t('lowOut'),low.length+' / '+out.length,out.length?'bad':'')}</div>
+ <div class="two"><div class="card"><h2>${t('refill')}</h2>${[...out,...low].slice(0,8).map(p=>`<div class="li"><div class="grow">${E(p.product_name)} <span class="tag ${st(p)}">${p.stock} ${t('left')}</span></div><button class="btn g sm" onclick="go('buy');pbAdd('${E(p.product_id)}')">${t('addToPurchase')}</button></div>`).join('')||none(t('allStocked'))}</div>
+ <div class="card"><h2>${t('topSales')}</h2>${bars(top.map(p=>[p.product_name,+p.dec_sales]))}</div></div>`},
+ai(){const v=S.vlang||loc();return head(t('ai'),t('aiSub'))+`<div class="card"><div class="chat" id="chat" style="height:min(52vh,460px)">${S.chat.map(m=>`<div class="msg ${m.u?'u':''} ${m.bad?'bad':''}">${E(m.t)}</div>`).join('')||none(t('aiTry'))}${S.busy?`<div class="msg mut">${t('working')}</div>`:''}</div>
+ <div class="row" style="margin-top:12px"><button class="mic ${S.rec==='draft'?'on':''}" aria-label="Speak" onclick="mic('draft')">🎙</button><input id="aiq" aria-label="Message" placeholder="${E(t('aiPh'))}" value="${E(S.draft)}" oninput="S.draft=this.value" onkeydown="if(event.key=='Enter')send()"><button class="btn" ${S.busy?'disabled':''} onclick="send()">${t('send')}</button></div>
+ <div class="row" style="margin:0"><span class="mut">${t('voiceLang')}</span><div class="langs sm">${LANGS.map(([k,l])=>`<button class="${v===LOC[k]?'on':''}" onclick="S.vlang='${LOC[k]}';render()">${l}</button>`).join('')}</div></div></div>`},
+bill(){const ls=lines(),bad=ls.some(l=>l.qty>+l.p.stock),q=S.q.toLowerCase(),R=q?S.products.filter(p=>[p.product_name,p.tamil_name,p.product_id].join(' ').toLowerCase().includes(q)).slice(0,7):[];
+ return head(S.borrow?t('creditSale'):t('cashSale'),S.borrow?t('creditSub'):t('cashSub'),`<button class="btn ${S.borrow?'g':''} sm" onclick="S.borrow=false;render()">${t('cashSale')}</button><button class="btn ${S.borrow?'acc':'g'} sm" onclick="S.borrow=true;render()">${t('creditSale')}</button>`)+
+ `<div class="two"><div class="card"><h2>${t('findProducts')}</h2><input id="q" aria-label="${E(t('findProducts'))}" placeholder="${E(t('searchPh'))}" value="${E(S.q)}" oninput="S.q=this.value;render()">${R.map(p=>`<div class="li"><div class="grow">${E(p.product_name)} <span class="mut">${E(p.pack_size)} · ${inr(p.sell_price)}</span><br><span class="tag ${st(p)}">${p.stock} ${t('inStock')}</span></div><button class="btn sm" ${+p.stock<1?'disabled':''} onclick="addCart('${E(p.product_id)}')">${t('add')}</button></div>`).join('')||none(q?t('noProduct'):t('startTyping'))}</div>
+ <div class="card"><h2>${t('billH')}</h2>${ls.map(l=>`<div class="li" style="flex-wrap:wrap"><div class="grow">${E(l.p.product_name)}</div><input aria-label="${E(t('qty'))}" type="number" min="1" style="width:74px;flex:none" value="${l.qty}" onchange="setQty('${E(l.p.product_id)}',this.value)"><b style="min-width:76px;text-align:right">${inr(l.qty*l.p.sell_price)}</b><button class="btn g sm" aria-label="Remove" onclick="rmCart('${E(l.p.product_id)}')">✕</button>${l.qty>+l.p.stock?`<div class="bad" style="width:100%"><b>${t('notEnough')}</b> ${t('onlyLeft',{n:l.p.stock})}</div>`:''}</div>`).join('')||none(t('emptyBill'))}
+ <div style="font-family:var(--disp);font-size:30px;font-weight:700;margin:14px 0">${inr(cartTotal())}</div>
+ ${S.borrow?`<label class="l" for="bn">${t('custName')}</label><div class="row"><button class="mic ${S.rec==='bname'?'on':''}" style="width:44px;height:44px;font-size:18px" aria-label="Say name" onclick="mic('bname')">🎙</button><input id="bn" list="custlist" aria-label="${E(t('custName'))}" placeholder="${E(t('custName'))}" value="${E(S.bname)}" oninput="S.bname=this.value"></div><datalist id="custlist">${custs().map(c=>`<option value="${E(c.name)}">`).join('')}</datalist>`:''}
+ <button class="btn ${S.borrow?'acc':''}" style="width:100%;padding:13px" ${S.busy||!S.live||!ls.length||bad?'disabled':''} onclick="checkout()">${S.busy?t('saving'):S.borrow?t('makeCredit'):t('completeSale')}</button></div></div>`},
+cust(){const cl=custs();S.cl=cl;const debt=cl.filter(c=>c.bal>0),drafts=by('Draft'),ci=c=>cl.indexOf(c),f=S.cf;
+ const tab=(k,l,n)=>`<button class="btn ${f===k?'':'g'} sm" onclick="S.cf='${k}';render()">${l}${n!==undefined?` (${n})`:''}</button>`;
+ let body='';
+ if(f==='due')body=debt.map(c=>`<div class="li" style="flex-wrap:wrap"><div class="av" style="width:42px;height:42px;font-size:14px">${E(initials(c.name))}</div><div class="grow"><b>${E(c.name)}</b>${c.phone?` <span class="mut">📱 ${E(c.phone)}</span>`:''}<div class="mut">${c.unpaid.length} ${t('unpaidBills')}${c.credit>0?` · ${inr(c.credit)} ${t('alreadyPart')}`:''}${c.lastPay?` · ${t('lastPaid')} ${E(c.lastPay)}`:''}</div></div><b class="bad" style="font-size:17px">${inr(c.bal)}</b>
+  <button class="btn sm" ${dis()} onclick="payCust(${ci(c)})">${t('pay')}</button><button class="btn wa sm" onclick="remind(${ci(c)})">📲 ${t('remind')}</button><button class="btn g sm" onclick="phoneCust(${ci(c)})">${c.phone?t('editNo'):t('addMobile')}</button><button class="btn g sm" onclick="custHist(${ci(c)})">${t('history')}</button></div>`).join('')||none(t('everyonePaid'));
+ if(f==='draft')body=drafts.map(x=>`<div class="li"><div class="grow"><b>${E(x.customer_name)}</b> <span class="mut">${E(x.invoice_no)}</span><div class="mut">${E(x.items)}</div></div><b>${inr(x.total_amount)}</b><button class="btn sm" ${dis()} onclick="setStatus('${E(x.invoice_no)}','Unpaid')">${t('approve')}</button></div>`).join('')||none(t('noDrafts'));
+ if(f==='all')body=cl.map(c=>`<div class="li"><div class="grow"><b>${E(c.name)}</b><div class="mut">${c.unpaid.length+c.paid.length+c.draft.length} ${t('bills')} · ${t('paidBack')} ${inr(c.paidTotal)}${c.adv?` · ${t('advance')} ${inr(c.adv)}`:''}</div></div>${c.bal>0?`<b class="bad">${inr(c.bal)}</b>`:`<span class="tag okk">${t('clear')}</span>`}<button class="btn g sm" onclick="custHist(${ci(c)})">${t('history')}</button></div>`).join('')||none(t('noCust'));
+ return head(t('cust'),t('custSub'))+`<div class="grid">${stat(t('collect'),inr(tot(cl,'bal')),'bad')}${stat(t('custWhoOwe'),debt.length)}${stat(t('waiting'),drafts.length)}${stat(t('received'),inr(tot(D.payments.filter(p=>p.date>=TODAY().slice(0,8)+'01'),'amount')),'ok')}</div>
+ <div class="card"><div class="row">${tab('due',t('whoOwes'),debt.length)}${tab('draft',t('approveTab'),drafts.length)}${tab('all',t('allCust'))}</div>${body}</div>`},
+buy(){const pb=S.pb,q=S.bq.toLowerCase(),R=q?S.products.filter(p=>[p.product_name,p.tamil_name,p.product_id].join(' ').toLowerCase().includes(q)).slice(0,6):[],sups=[...new Set(D.purchases.map(p=>p.supplier))];
+ const open=D.purchases.filter(p=>pDue(p)>0).sort((a,b)=>a.due.localeCompare(b.due)),bySup={};open.forEach(p=>bySup[p.supplier]=(bySup[p.supplier]||0)+pDue(p));
+ const paidBills=D.purchases.filter(p=>pDue(p)<=0);
+ const lineRow=(l,i)=>{const p=prod(l.product_id),hi=p&&+p.cost_price>0&&l.rate>+p.cost_price*1.05;return `<tr><td style="white-space:normal;min-width:180px">${l.product_id?`<b>${E(l.name)}</b>`:`<select aria-label="Pick product" onchange="pbSet(${i},'product_id',this.value)"><option value="">⚠ ${t('notMatched')}: “${E(l.name)}”</option>${S.products.map(x=>`<option value="${E(x.product_id)}">${E(x.product_name)}</option>`).join('')}</select>`}
+  ${l.heard&&l.product_id?`<div class="mut">${t('heard')} “${E(l.heard)}”</div>`:''}${hi?`<div class="bad" style="font-size:12.5px">▲ ${Math.round((l.rate/p.cost_price-1)*100)}% ${t('aboveCost')} ${inr(p.cost_price)}</div>`:''}${l.guess?`<div class="mut" style="color:var(--acc-deep)">${t('rateGuess')}</div>`:''}</td>
+  <td><input type="number" min="0" step="any" style="width:80px" aria-label="${E(t('qty'))}" value="${l.qty}" onchange="pbSet(${i},'qty',this.value)"></td><td><input type="number" min="0" step="any" style="width:96px" aria-label="${E(t('rate'))}" value="${l.rate}" onchange="pbSet(${i},'rate',this.value)"></td><td><b>${inr(l.qty*l.rate)}</b></td><td><button class="btn g sm" aria-label="Remove" onclick="S.pb.lines.splice(${i},1);render()">✕</button></td></tr>`};
+ return head(t('stockBuy'),t('buySub'))+
+ `<div class="two"><div class="card"><h2>${t('supBill')}</h2>
+  <label class="l" for="ps">${t('supplier')}</label><input id="ps" list="suplist" placeholder="e.g. Murugan Traders" value="${E(pb.supplier)}" oninput="S.pb.supplier=this.value"><datalist id="suplist">${sups.map(s=>`<option value="${E(s)}">`).join('')}</datalist>
+  <div class="two" style="gap:10px;grid-template-columns:1fr 1fr 1fr"><div><label class="l" for="pn">${t('billNo')}</label><input id="pn" value="${E(pb.bill_no)}" oninput="S.pb.bill_no=this.value"></div><div><label class="l" for="pd">${t('billDate')}</label><input id="pd" type="date" value="${pb.date}" onchange="S.pb.date=this.value"></div><div><label class="l" for="pdu">${t('payBy')}</label><input id="pdu" type="date" value="${pb.due}" onchange="S.pb.due=this.value"></div></div>
+  <label class="l" for="pqk">${t('sayItems')}</label><div class="row"><button class="mic ${S.rec==='quick'?'on':''}" aria-label="Speak items" onclick="mic('quick')">🎙</button><input id="pqk" placeholder="25 ponni rice at 48, toor dal 10 x 112, sakkarai 20 bags" value="${E(pb.quick)}" oninput="S.pb.quick=this.value" onkeydown="if(event.key=='Enter')pbQuick()"><button class="btn g" onclick="pbQuick()">${t('add')}</button></div>
+  <label class="l" for="bq">${t('orSearch')}</label><input id="bq" placeholder="${E(t('searchName'))}" value="${E(S.bq)}" oninput="S.bq=this.value;render()">${R.map(p=>`<div class="li"><div class="grow">${E(p.product_name)} <span class="mut">${inr(p.cost_price)} · ${p.stock} ${t('inStock')}</span></div><button class="btn sm" onclick="pbAdd('${E(p.product_id)}')">${t('add')}</button></div>`).join('')}
+ </div><div class="card"><h2>${t('itemsOnBill')}</h2>${pb.lines.length?`<div class="tw"><table><tr><th>${t('item')}</th><th>${t('qty')}</th><th>${t('rate')}</th><th>${t('amount')}</th><th></th></tr>${pb.lines.map(lineRow).join('')}</table></div>`:none(t('sayFirst'))}
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin:14px 0"><span class="mut">${t('billTotal')}</span><span style="font-family:var(--disp);font-size:30px;font-weight:700">${inr(pbTotal())}</span></div>
+  <label class="l" for="pp">${t('paidNow')}</label><input id="pp" type="number" min="0" step="any" value="${E(pb.paid)}" oninput="S.pb.paid=this.value">
+  <button class="btn acc" style="width:100%;margin-top:14px;padding:13px" ${S.busy||!S.live||!pb.lines.length?'disabled':''} onclick="savePurchase()">${S.busy?t('saving'):t('saveBill')}</button></div></div>
+ <div class="card"><h2>${t('oweSup')} · ${inr(tot(Object.values(bySup).map(v=>({v})),'v'))}</h2>${open.map(p=>`<div class="li"><div class="grow"><b>${E(p.supplier)}</b> ${dueTag(p)}<div class="mut">${p.bill_no?t('billNo')+' '+E(p.bill_no)+' · ':''}${E(p.date)} · ${inr(p.total)}${pPaid(p)?' · − '+inr(pPaid(p)):''}</div></div><b>${inr(pDue(p))}</b><button class="btn sm" onclick="paySup('${p.id}')">${t('payBtn')}</button><button class="btn g sm" onclick="supDetail('${p.id}')">${t('details')}</button></div>`).join('')||none(t('nothingDue'))}
+ ${paidBills.length?`<details style="margin-top:10px"><summary class="mut" style="cursor:pointer">${t('paidSupBills')} (${paidBills.length})</summary>${paidBills.slice().reverse().map(p=>`<div class="li"><div class="grow">${E(p.supplier)} <span class="mut">${E(p.date)}</span></div><b>${inr(p.total)}</b><button class="btn g sm" onclick="supDetail('${p.id}')">${t('details')}</button></div>`).join('')}</details>`:''}</div>`},
+inv(){const q=S.q.toLowerCase(),cats=[...new Set(S.products.map(p=>p.category))].sort();let L=S.products.filter(p=>(!S.cat||p.category==S.cat)&&[p.product_name,p.tamil_name,p.brand,p.product_id].join(' ').toLowerCase().includes(q));
+ L.sort((a,b)=>S.sort=='stock'?a.stock-b.stock:S.sort=='price'?b.sell_price-a.sell_price:a.product_name.localeCompare(b.product_name));
+ return head(t('inv'),S.products.length+' '+t('products'),`<button class="btn" ${dis()} onclick="addProd()">${t('addProduct')}</button><button class="btn g" onclick="exportCsv()">${t('exportCsv')}</button>`)+`<div class="row"><input id="q" aria-label="Search" placeholder="${E(t('searchInv'))}" value="${E(S.q)}" oninput="S.q=this.value;render()"><select aria-label="Category" onchange="S.cat=this.value;render()"><option value="">${t('allCats')}</option>${cats.map(c=>`<option ${c==S.cat?'selected':''}>${E(c)}</option>`).join('')}</select><select aria-label="Sort" onchange="S.sort=this.value;render()">${[['name',t('sortName')],['stock',t('sortStock')],['price',t('sortPrice')]].map(o=>`<option value="${o[0]}" ${o[0]==S.sort?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+ <div class="card tw"><table><tr><th>ID</th><th>${t('item')}</th><th>Pack</th><th>MRP</th><th>Price</th><th>Cost</th><th>Stock</th><th></th><th></th></tr>${L.map(p=>`<tr><td>${E(p.product_id)}</td><td>${E(p.product_name)}<div class="mut">${E(p.tamil_name)}</div></td><td>${E(p.pack_size)}</td><td>${p.mrp}</td><td>${p.sell_price}</td><td>${p.cost_price}</td><td>${p.stock}</td><td><span class="tag ${st(p)}">${t('st_'+st(p))}</span></td><td><button class="btn g sm" ${dis()} onclick="restock('${E(p.product_id)}')">${t('restock')}</button></td></tr>`).join('')}</table></div>`},
+ana(){const c={};S.products.forEach(p=>c[p.category]=(c[p.category]||0)+(+p.dec_sales||0));const slow=S.products.filter(p=>+p.stock>0).sort((a,b)=>a.dec_qty_sold-b.dec_qty_sold).slice(0,5),pw=priceWatch();
+ const sup={};D.purchases.forEach(p=>sup[p.supplier]=(sup[p.supplier]||0)+(+p.total||0));
+ return head(t('ana'),'')+`<div class="grid">${stat('November sales',inr(tot(S.products,'nov_sales')))}${stat('November gross profit',inr(tot(S.products,'nov_profit')))}${stat('December sales',inr(tot(S.products,'dec_sales')))}${stat('December gross profit',inr(tot(S.products,'dec_profit')))}</div>
+ <div class="two"><div class="card"><h2>Price watch</h2><p class="mut" style="margin-top:-4px">Supplier rates more than 5% above your cost price.</p>${pw.slice(0,8).map(r=>`<div class="li"><div class="grow"><b>${E(r.name)}</b><div class="mut">${E(r.sup)} · ${E(r.date)}</div></div><span>${inr(r.rate)} <span class="mut">vs ${inr(r.cost)}</span></span><span class="tag late">+${r.pct}%</span></div>`).join('')||none('No price jumps found in your supplier bills.')}</div>
+ <div class="card"><h2>Bought from suppliers</h2>${Object.keys(sup).length?bars(Object.entries(sup).sort((a,b)=>b[1]-a[1])):none('No supplier bills yet.')}</div>
+ <div class="card"><h2>December sales by category</h2>${bars(Object.entries(c).sort((a,b)=>b[1]-a[1]))}</div><div class="card"><h2>Slow products in December</h2>${slow.map(p=>`<div class="li"><div class="grow">${E(p.product_name)}</div><b>${p.dec_qty_sold} sold</b></div>`).join('')}</div></div>`},
+exp(){const first=S.sales.map(s=>s.createdAt&&day(s.createdAt)).filter(Boolean).sort()[0],from=first&&first>S.from?first:S.from,inR=d=>d>=from&&d<=S.to,sl=S.sales.filter(s=>s.createdAt&&inR(day(s.createdAt))),ex=S.exp.map(e=>({...e,part:share(e,from,S.to)})).filter(e=>e.part>0),g=tot(sl,'profit'),x=tot(ex,'part'),n=g-x;
+ return head(t('exp'),t('netSub'),`<button class="btn" ${S.expErr?'disabled':dis()} onclick="addExp()">${t('addExpense')}</button>`)+`${S.expErr?`<div class="banner">${S.expErr}</div>`:''}<div class="row"><label class="mut">${t('from')} <input id="dF" type="date" style="width:auto" value="${S.from}" onchange="if(this.value){S.from=this.value;render()}"></label><label class="mut">${t('to')} <input id="dT" type="date" style="width:auto" value="${S.to}" onchange="if(this.value){S.to=this.value;render()}"></label></div>
+ <div class="grid">${stat('Sales',inr(tot(sl,'amount')))}${stat('Gross profit',inr(g))}${stat('Expenses',inr(x))}${S.expErr?stat(t('exp'),'-'):stat(n<0?'Net loss':t('exp'),inr(Math.abs(n)),n<0?'bad':'ok')}</div><p class="mut">${first?'Counted from '+from+' to '+S.to+(from>S.from?', because the first sale was saved on '+first:'')+'.':'No sales are saved yet.'}</p>
+ <div class="card tw"><h2>Expenses in these dates</h2><table><tr><th>Name</th><th>Category</th><th>${t('from')}</th><th>${t('to')}</th><th>Full amount</th><th>Counted here</th><th></th></tr>${ex.map(e=>`<tr><td>${E(e.expense_name)}</td><td>${E(e.category)}</td><td>${E(e.expense_date)}</td><td>${E(e.end_date||e.expense_date)}</td><td>${inr(e.amount)}</td><td><b>${inr(e.part)}</b></td><td><button class="btn g sm" ${dis()} onclick="delExp(${+e.id})">Delete</button></td></tr>`).join('')||`<tr><td colspan="7">${none('No expenses in these dates.')}</td></tr>`}</table></div>`},
+set(){const s=D.shop;return head(t('set'),'')+`<div class="two"><div class="card"><h2>${t('shop')}</h2><div class="shopc" style="margin:6px 0 14px"><div class="av">${E(initials(s.owner_name))}</div><div><b>${E(s.shop_name)}</b><div class="mut">${E(s.owner_name)} · ${E(s.shop_type)}</div><div class="mut">${E(s.area||'')} ${s.phone?'· 📱 '+E(s.phone):''}</div></div></div><div class="row"><button class="btn g" onclick="editShop()">${t('editShop')}</button><button class="btn g" onclick="changePin()">${t('changePin')}</button><button class="btn g" onclick="lockNow()">🔒 ${t('lock')}</button></div></div>
+ <div class="card"><h2>${t('lookLang')}</h2><label class="l">${t('language')}</label>${langPicker()}
+ <label class="l">${t('lightDark')}</label><div class="row">${[['auto',t('auto')],['light',t('light')],['dark',t('dark')]].map(o=>`<button class="btn ${D.theme===o[0]?'':'g'} sm" onclick="D.theme='${o[0]}';save();applyPal();render()">${o[1]}</button>`).join('')}</div></div>
+ <div class="card"><h2>${t('backup')}</h2><p class="mut">${t('backupNote',{p:D.payments.length,b:D.purchases.length})}</p><div class="row"><button class="btn" onclick="backup()">${t('download')}</button><label class="btn g" style="cursor:pointer">${t('restore')}<input type="file" accept=".json" style="display:none" onchange="this.files[0]&&restore(this.files[0])"></label></div></div>
+ <div class="card"><h2>${t('connection')}</h2><p>${S.live?`<span class="tag okk">${t('connected')}</span>`:`<span class="tag late">${t('notConnected')}</span>`} <span class="mut">${E(BASE||'No link')}</span></p>${S.live?'':`<p class="mut">${E(S.err)}</p>`}<button class="btn g sm" onclick="load()">${t('checkAgain')}</button></div></div>`}};
+const NAV=[['dash','💰'],['ai','✦'],['bill','🛒'],['cust','🧾'],['buy','🚚'],['inv','▤'],['ana','▲'],['exp','⊖'],['set','⚙']];
+const go=p=>{S.page=p;S.q='';render();load()};
+function render(){if($('app').style.display==='none'){if(S.view==='mode')renderAuth();return}const a=document.activeElement,f=a&&a.id,pos=f&&a.selectionStart;
+ const s=D.shop||{};$('nav').innerHTML=BRAND+NAV.map(n=>`<a class="${S.page==n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${t(n[0])}</a>`).join('')+
+  `<div class="foot"><b>${E(s.shop_name||'')}</b>${E(s.owner_name||'')}<div class="row">${LANGS.map(([k,l])=>`<button class="${D.lang===k?'on':''}" onclick="setUILang('${k}')">${l}</button>`).join('')}</div><div class="row"><button onclick="lockNow()">🔒 ${t('lock')}</button><button onclick="$('app').style.display='none';$('auth').style.display='block';S.view='mode';renderAuth()">⌂</button></div></div>`;
+ $('main').innerHTML=(S.live?'':`<div class="banner"><b class="bad">${t('notConn')}</b> ${E(S.err)} <button class="btn g sm" style="margin-left:6px" onclick="load()">${t('tryAgain')}</button></div>`)+P[S.page]();
+ if(f&&$(f)){$(f).focus();try{$(f).setSelectionRange(pos,pos)}catch(e){}}const c=$('chat');if(c)c.scrollTop=1e9}
+$('modal').onclick=e=>{if(e.target.id=='modal')closeM()};
+if(D.shop&&sessionStorage.getItem('bp.open'))S.view='mode';
+function hideSplash(){const sp=$('splash');if(!sp||sp.dataset.h)return;sp.dataset.h=1;sp.style.opacity=0;setTimeout(()=>sp.remove(),600)}
+renderAuth();load();setTimeout(hideSplash,4600);
+</script></body></html>
